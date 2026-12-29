@@ -2,26 +2,27 @@
 
 ## Title
 
-Positive definite? Find the parameter | Numerical Methods 2.5
+Vector and matrix norms in one minute | Numerical Methods 2.5
 
 ## Description
 
-For which α is the matrix positive definite? Test the corner determinants, turn them into one inequality, and see how Cholesky answers the same question by itself. Then watch rounding turn a bad matrix into one that looks fine.
+How big is a vector? How big is a matrix? Compute the 1-norm and the ∞-norm with simple sums, see what they mean in a picture, find the parameter that makes ‖T‖ < 1, and use norms to measure rounding errors.
 
 0:00 The problem
-0:17 Compute
-0:36 Cholesky tests it for you
-0:52 Rounding: a sign you cannot trust
-1:21 Remember
+0:21 Matrices: add and take the largest
+0:46 The largest stretch
+1:05 Find the parameter
+1:31 Rounding a whole vector
+1:56 Remember
 
-Practice: For which α is [1 α 0; α 4 1; 0 1 2] positive definite? Leave your answer in the comments!
+Practice: T = [0.3 a 0.2; 0.1 0.4 a; 0.2 −0.5 0.1]. For which a is ‖T‖∞ < 1? And ‖T‖₁ < 1? Leave your answer in the comments!
 
 #numericalmethods #math
 
 ## Tags
 
-numerical methods, numerical analysis, positive definite matrix, sylvester criterion, leading principal minors, cholesky, parameter, worked example, math animation, manim
+numerical methods, numerical analysis, matrix norm, vector norm, infinity norm, one norm, row sum, column sum, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Δ₂ = 4 − α² > 0 and Δ₃ = 7 − 2α² > 0. The second is stricter: |α| < √3.5 ≈ 1.8708, rounded down to 1.870.
+Practice answer: Row sums: 0.5 + |a|, 0.5 + |a|, 0.8, so ‖T‖∞ < 1 when |a| < 0.5. Column sums: 0.6, 0.9 + |a|, 0.3 + |a|, so ‖T‖₁ < 1 when |a| < 0.1.

@@ -6,56 +6,58 @@ from chung.bai import *
 from chung.do_thi import DoThi
 
 THONG_TIN = dict(
-    ma="2.8", ten="Jacobi iteration, with the error after each step",
-    bia=("Jacobi", "iteration", "stop at the right time", r"X^{(m)} = T X^{(m-1)} + C"),
-    mo_ta="Solve a 3×3 system without elimination: solve each equation for its own unknown and repeat. Check diagonal dominance, use the calculator, stop when the error is below 10⁻³, and avoid breaking that promise when you round the answer.",
-    luyen="8x₁ + x₂ − x₃ = 8, x₁ − 7x₂ + 2x₃ = −4, 2x₁ + x₂ + 9x₃ = 12. From X⁽⁰⁾ = 0, compute X⁽³⁾ and bound its error.",
-    dap_an="q = 3/7. X⁽¹⁾ = (1, 0.571429, 1.333333), X⁽²⁾ = (1.095238, 1.095238, 1.047619), X⁽³⁾ = (0.994048, 1.027211, 0.968254). Largest change 0.101190, so the error is at most 0.75 × 0.101190 ≤ 0.076.",
-    the="jacobi method, iterative methods, diagonal dominance, a posteriori error, linear systems")
+    ma="2.8", ten="Jacobi diverges? Swap the equations",
+    bia=("Jacobi", "diverges?", "swap the equations", r"\|T\|_\infty < 1"),
+    mo_ta="The same two equations, written in a different order: one order explodes, the other converges. Learn to spot the right order in seconds, and see how a diverging iteration also blows up every rounding error.",
+    luyen="2x₁ + 7x₂ = 9, 6x₁ − x₂ = 5. Put the equations in the right order, then compute X⁽³⁾ from zero.",
+    dap_an="Swap: x₁ = (5 + x₂)/6, x₂ = (9 − 2x₁)/7. X⁽¹⁾ = (0.833333, 1.285714), X⁽²⁾ = (1.047619, 1.047619), X⁽³⁾ = (1.007937, 0.986395). Exact: (1, 1).",
+    the="jacobi method, divergence, diagonal dominance, reorder equations, iterative methods")
 
-A, B = np.array([[10, -1, 2], [-1, 11, -1], [2, -1, 10.0]]), np.array([6, 22, -10.0])
-
-
-def jacobi(A, B, n, x=None):
-    d, r = np.diag(A), A - np.diag(np.diag(A))
-    X = [np.zeros(len(B)) if x is None else np.array(x, float)]
-    for _ in range(n):
-        X.append((B - r @ X[-1]) / d)
-    return X
-
-
-X = jacobi(A, B, 6)
-S = lambda m: 3 / 7 * abs(X[m] - X[m - 1]).max()
-assert S(5) > 1e-3 > S(6)
-_Y = jacobi(np.array([[8, 1, -1], [1, -7, 2], [2, 1, 9.0]]), np.array([8, -4, 12.0]), 3)
-assert np.allclose(_Y[3], [0.994048, 1.027211, 0.968254], atol=1e-6) and abs(abs(_Y[3] - _Y[2]).max() - .10119) < 1e-5
+V = [np.zeros(3)]
+for _ in range(3):
+    a, b, c = V[-1]
+    V.append(np.array([(7 - b + c) / 4, (12 - a + c) / 5, (-7 - a + b) / 6]))
+P = [(0, 0)]
+for _ in range(4):
+    a, b = P[-1]
+    P.append((3 - 2 * b, 4 - 3 * a))
+E = [(1.001, 1.001)]
+for _ in range(10):
+    a, b = E[-1]
+    E.append((3 - 2 * b, 4 - 3 * a))
+assert abs(E[2][0] - 1.006) < 1e-9 and abs(E[10][0] - 1 - 7.776) < 1e-9
+print(V[3], P)
 
 
 class Bai2_8(Bai):
     def construct(self):
-        self.mo("Jacobi iteration", [he("10x_1 & - x_2 & + 2x_3 & = 6", "-x_1 & + 11x_2 & - x_3 & = 22", "2x_1 & - x_2 & + 10x_3 & = -10"), r"\text{error} \le 10^{-3}"],
-                "For three unknowns, elimination is fine. For a million, we need something cheaper. Jacobi's idea is simple: guess, improve, and repeat.")
-        self.bang_rong(co=54)
-        self.canh("First check that it will converge. ^In each row, compare the diagonal with the sum of the others. ^10 beats 3, 11 beats 2, and 10 beats 3. ^The matrix is diagonally dominant, so any starting guess works.",
-                  None, None, r"10 > 1+2,\qquad 11 > 1+1,\qquad 10 > 2+1", (r"\text{diagonally dominant} \Rightarrow \text{converges}", LUC), td="Check the diagonal")
-        self.canh("Now solve each equation for its own unknown. ^The first for {x₁|x one}, ^the second for {x₂|x two}, ^the third for {x₃|x three}.",
-                  None, r"~x_1 = \tfrac{1}{10}(6 + x_2 - 2x_3)", r"x_2 = \tfrac{1}{11}(22 + x_1 + x_3)", r"x_3 = \tfrac{1}{10}(-10 - 2x_1 + x_2)", td="Solve for the diagonal")
-        self.canh("The number q is the largest sum of the other coefficients, after dividing. ^One tenth plus two tenths is 0.3. ^So the error is at most three sevenths of the last change.",
-                  None, (r"q = \max\left(0.3,\ \tfrac{2}{11},\ 0.3\right) = 0.3", CAM), (r"\text{error} \le \frac{q}{1-q}\,\Delta_m = \frac37\,\Delta_m", XANH), nghi=0.8)
-        self.canh("On the calculator, compute the new values from the old ones. ^Store them in new letters first, ^and only then replace the old ones. ^Then press equals again and again.",
-                  None, r"~X = (6+B-2C)\div 10 :\; Y = (22+A+C)\div 11 :", r"C = (-10-2A+B)\div 10 :\; A = X :\; B = Y", (r"\text{start: } A = B = C = 0", CAM), td="On a calculator", nghi=0.8)
+        self.mo("The order matters", [he("x_1 & + 2x_2 & = 3", "3x_1 & + x_2 & = 4")], "The solution of this system is 1, 1. Let's try Jacobi on it, and see what happens.")
+        self.bang_rong()
+        self.canh("Solve the first equation for {x₁|x one}, and the second for {x₂|x two}.", r"x_1 = 3 - 2x_2,\qquad x_2 = 4 - 3x_1", td="Just iterate")
+        t = self.bang_so(["m", "0", "1", "2", "3", "4"], [["x_1", *((f"{a}", DO if abs(a) > 5 else MUC) for a, _ in P)], ["x_2", *((f"{b}", DO if abs(b) > 5 else MUC) for _, b in P)]], (1.4, 1.8, 1.8, 1.8, 1.8, 1.8), y=0.4, co=54, cao=0.95)
+        cot_ = lambda j: [FadeIn(VGroup(t[1][j], t[2][j]))]
+        self.canh("From zero: ^3 and 4. ^Then −5 and −5. ^Then 13 and 19. ^Then −35. ^It jumps away, further each time. This is divergence.",
+                  [FadeIn(t[0]), FadeIn(t[1][0]), FadeIn(t[2][0]), *cot_(1)], cot_(2), cot_(3), cot_(4), cot_(5), None, nghi=0.8)
+        self.het_hinh()
+        self.bang_rong()
+        self.canh("Why? ^Look at the coefficients: 2 and 3. ^Each step multiplies the error by 2, and then by 3. ^The diagonal is too weak: 1 against 2, and 1 against 3.",
+                  None, r"T = " + mt("0 -2; -3 0") + r",\qquad \|T\|_\infty = 3 > 1", None, (r"1 < 2,\qquad 1 < 3", DO), td="Why?")
+        self.canh("Now swap the two equations. ^3 beats 1, and 2 beats 1. ^Same system, same solution, but now it converges.",
+                  "~" + he("3x_1 & + x_2 & = 4", "x_1 & + 2x_2 & = 3"), (r"3 > 1,\qquad 2 > 1", LUC), (r"q = \max\left(\tfrac13,\ \tfrac12\right) = \tfrac12", LUC), td="Swap", nghi=0.8)
 
         self.het_hinh()
-        rows = [["0", "0", "0", "0", ""]] + [[str(m), *(f"{v:.6f}" for v in X[m]), (f"{S(m):.6f}", LUC if m == 6 else (DO if m == 5 else MUC))] for m in range(1, 7)]
-        t = self.bang_so(["m", "x_1", "x_2", "x_3", r"\tfrac37\Delta_m"], rows, (0.9, 2.5, 2.5, 2.6, 2.4), x=-5.5, co=46, cao=0.72)
-        self.canh("Start from zero. ^The first step is just the right side, divided. ^Then the values begin to settle, ^near 1, 2 and −1. ^After step 5, the bound is still 0.0022. ^After step 6, it is below 0.001. Stop.",
-                  [FadeIn(t[0]), FadeIn(t[1])], FadeIn(t[2]), [FadeIn(t[3]), FadeIn(t[4])], FadeIn(t[5]), FadeIn(t[6]), FadeIn(t[7]), td="Iterate", nghi=0.9)
+        self.bang_rong(co=52)
+        self.canh("With three equations, look for the largest number in each row. ^Here they are 5, 4 and 6. ^Each one should stand on the diagonal. ^So swap the first two rows. ^Now every diagonal wins, and q is one half.",
+                  he("x_1 & + 5x_2 & - x_3 & = 12", "4x_1 & + x_2 & - x_3 & = 7", "x_1 & - x_2 & + 6x_3 & = -7"), None, None, (he("4x_1 & + x_2 & - x_3 & = 7", "x_1 & + 5x_2 & - x_3 & = 12", "x_1 & - x_2 & + 6x_3 & = -7"), LUC), (r"q = \max\left(\tfrac24,\ \tfrac25,\ \tfrac26\right) = 0.5", LUC), td="Find the right order", nghi=0.8)
+        self.het_hinh()
+        t = self.bang_so(["m", "x_1", "x_2", "x_3", r"\Delta_m"], [["0", "0", "0", "0", ""]] + [[str(m), *(f"{v:.6f}" for v in V[m]), f"{abs(V[m] - V[m - 1]).max():.6f}"] for m in (1, 2, 3)], (0.9, 2.5, 2.5, 2.6, 2.4), x=-5.5, co=50, cao=0.95)
+        self.canh("Three steps from zero. ^The values move toward 1, 2 and −1. ^With q one half, the error is at most the last change: 0.2.",
+                  [FadeIn(t[0]), FadeIn(t[1])], [FadeIn(r) for r in t[2:]], None, td="Three steps", nghi=0.8)
 
         self.het_hinh()
-        self.bang_rong(co=54)
-        self.canh("Now write the answer. Be careful. ^The bound is 0.00056. ^If you round to three decimals, you may add another 0.0005. ^Together that is more than 0.001. The promise is broken. ^Keep four decimals. Then the total stays below 0.001.",
-                  None, r"\text{method: } 0.00056", (r"3 \text{ decimals: } 0.00056 + 0.0005 > 0.001", DO), None, (r"4 \text{ decimals: } 0.00056 + 0.00005 < 0.001", LUC), td="Rounding the answer", nghi=0.8)
-        self.canh("^So this is our answer.", (r"X \approx (1.0002,\ 1.9999,\ -0.9997)" if f"{X[6][1]:.4f}" == "1.9999" else r"X \approx (%.4f,\ %.4f,\ %.4f)" % tuple(X[6]), LUC), nghi=0.8)
-        self.nho([r"|a_{ii}| > \text{sum of the others}", r"\text{error} \le \frac{q}{1-q}\,\Delta_m", "#Keep one more decimal than the tolerance."],
-                 "To recap. ^Check the diagonal. ^Stop when this bound is small enough. ^And keep one more decimal than the tolerance asks for.")
-        self.luyen([he("8x_1 & + x_2 & - x_3 & = 8", "x_1 & - 7x_2 & + 2x_3 & = -4", "2x_1 & + x_2 & + 9x_3 & = 12")], "From zero, do three steps and bound the error.", "Your turn. Start from zero, do three steps, and bound the error.")
+        self.bang_rong()
+        self.canh("One more reason to avoid the wrong order. ^Suppose you start almost at the solution, with a rounding error of 0.001. ^After two steps, the error is 0.006. ^After ten steps, it is more than 7. ^A diverging iteration blows up every rounding error. A converging one makes it smaller.",
+                  None, r"\text{start: } (1.001,\ 1.001)", r"m = 2:\quad (1.006,\ 1.006)", (r"m = 10:\quad (8.776,\ 8.776)", DO), None, td="Rounding: it grows, too", nghi=0.9)
+        self.nho(["#Put the largest number of each row on the diagonal.", r"\|T\|_\infty < 1 \Rightarrow \text{converges}", r"\text{Divergence multiplies rounding errors.}"],
+                 "To recap. ^Order the equations so that the largest numbers stand on the diagonal. ^Then the norm of T is below one. ^If it diverges, even rounding errors explode.")
+        self.luyen([he("2x_1 & + 7x_2 & = 9", "6x_1 & - x_2 & = 5")], "Find the right order, then compute three steps from zero.", "Your turn. Find the right order, and compute three steps from zero.")

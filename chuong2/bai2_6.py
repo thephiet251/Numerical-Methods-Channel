@@ -6,50 +6,50 @@ from chung.bai import *
 from chung.do_thi import DoThi
 
 THONG_TIN = dict(
-    ma="2.6", ten="Vector and matrix norms in one minute",
-    bia=("Matrix norms", "made easy", "rows or columns?", r"\|A\|_1,\ \|A\|_\infty"),
-    mo_ta="How big is a vector? How big is a matrix? Compute the 1-norm and the ∞-norm with simple sums, see what they mean in a picture, find the parameter that makes ‖T‖ < 1, and use norms to measure rounding errors.",
-    luyen="T = [0.3 a 0.2; 0.1 0.4 a; 0.2 −0.5 0.1]. For which a is ‖T‖∞ < 1? And ‖T‖₁ < 1?",
-    dap_an="Row sums: 0.5 + |a|, 0.5 + |a|, 0.8, so ‖T‖∞ < 1 when |a| < 0.5. Column sums: 0.6, 0.9 + |a|, 0.3 + |a|, so ‖T‖₁ < 1 when |a| < 0.1.",
-    the="matrix norm, vector norm, infinity norm, one norm, row sum, column sum")
+    ma="2.6", ten="Condition number: a 0.05% change, a 100% error",
+    bia=("0.05% change,", "100% error", "the condition number", r"k(A)=\|A\|\,\|A^{-1}\|"),
+    mo_ta="Two systems differ by 0.001 on the right side, and their solutions are completely different. See why in a picture, measure it with the condition number, and use a simple rule to tell how many digits rounding will cost you.",
+    luyen="A = [3 1; 1 2], B = (4, 3), and each entry of B has an error of at most 0.03. Bound the relative error of X in the ∞-norm.",
+    dap_an="k∞(A) = 4 × 4/5 = 3.2 and 0.03/4 = 0.0075, so the relative error is at most 0.024, that is 2.4%.",
+    the="condition number, ill conditioned system, stability, relative error, hilbert matrix, rounding error")
 
-A = np.array([[1, -2, 3], [4, 0, -1], [-2, 5, 2]])
-assert np.linalg.norm(A, 1) == 7 and np.linalg.norm(A, np.inf) == 9
+A = np.array([[1, 1], [1, 1.001]])
+assert abs(np.linalg.cond(A, np.inf) - 4004.001) < 1e-3
+H = np.array([[1 / (i + j + 1) for j in range(3)] for i in range(3)])
+assert abs(np.linalg.cond(H, np.inf) - 748) < 1e-6
+assert abs(np.linalg.cond(np.array([[4, 1, 0], [1, 4, 1], [0, 1, 4]]), np.inf) - 18 / 7) < 1e-9
 
 
 class Bai2_6(Bai):
     def construct(self):
-        self.mo("How big is a matrix?", [r"X = \begin{bmatrix}2\\-3\\1\end{bmatrix},\qquad A = " + mt("1 -2 3; 4 0 -1; -2 5 2")],
-                "To say that an error is small, we need one number that measures a whole vector, or a whole matrix. That number is called a norm.")
-        self.bang_rong(co=54)
-        self.canh("For a vector, there are two easy norms. ^The one norm adds the sizes of all entries: 6. ^The infinity norm takes only the largest one: 3.",
-                  r"X = (2,\,-3,\,1)", (r"\|X\|_1 = |2| + |{-3}| + |1| = 6", XANH), (r"\|X\|_\infty = \max(2,\,3,\,1) = 3", CAM), td="Vectors")
-        self.het_hinh()
-        m = MaTran(A.tolist(), [-3.6, 0.6, 0], cot=1.25, hang=1.0, co=60, vach=0)
-        hs = VGroup(*[MathTex(t, font_size=46, color=CAM).move_to([-0.7, m.cho(i, 0)[1], 0]) for i, t in enumerate(("6", "5", "9"))])
-        cs = VGroup(*[MathTex(t, font_size=46, color=XANH).move_to([m.cho(0, j)[0], -1.55, 0]) for j, t in enumerate(("7", "7", "6"))])
-        self.bang(0.5, 6.2, 1.6, 50, 0.5)
-        self.canh("For a matrix, add the sizes, too. ^Along the rows: 6, 5 and 9. ^The largest row sum is the infinity norm: 9. ^Down the columns: 7, 7 and 6. ^The largest column sum is the one norm: 7.",
-                  FadeIn(m), FadeIn(hs), (r"\|A\|_\infty = 9 \quad\text{(rows)}", CAM), FadeIn(cs), (r"\|A\|_1 = 7 \quad\text{(columns)}", XANH), td="Matrices: add and take the largest")
-        self.canh("A small trick to remember it. ^The 1 stands upright, like a column. ^The infinity sign lies flat, like a row.", None, r"1 \;|\; \text{column}", r"\infty \;-\; \text{row}", nghi=0.8)
-
-        self.het_hinh()
-        self.bang()
-        P = Phang(goc=(3.7, -0.4), u=0.42, x=(-7, 7), y=(-7.4, 7))
-        M = np.array([[1, 2], [3, 4]])
-        g = lambda q, mau: Polygon(*[P.p(*v) for v in q], color=mau, stroke_width=4, fill_color=mau, fill_opacity=0.18)
-        vuong = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
-        self.canh("What does it mean? ^Take all vectors of size at most 1. In the infinity norm, they fill a square. ^The matrix stretches it into this thin shape. ^The largest coordinate that appears is 7. That is exactly the norm. ^So a norm is the largest stretch.",
-                  None, [r"A = " + mt("1 2; 3 4"), FadeIn(P.hinh), FadeIn(g(vuong, XANH))], FadeIn(g([tuple(M @ v) for v in vuong], CAM)), [(r"\|A\|_\infty = 3 + 4 = 7", CAM), FadeIn(DashedLine(P.p(-1, 7), P.p(5, 7), color=DO, stroke_width=3))], (r"\|AX\| \le \|A\|\,\|X\|", LUC), td="The largest stretch", nghi=0.8)
-
-        self.het_hinh()
-        self.bang_rong(co=52)
-        self.canh("Soon we will need a matrix with norm below 1. ^For which a is that true? ^The row sums are 0.3 plus the size of a, 0.8, and again 0.3 plus the size of a. ^So the size of a must be below 0.7. ^By columns, we get 0.5 plus the size of a. Then it must be below 0.5.",
-                  r"T = " + mt("0.2 a -0.1; 0.3 -0.1 0.4; a 0.2 0.1"), None, r"\text{rows: } 0.3+|a|,\;\; 0.8,\;\; 0.3+|a|", (r"\|T\|_\infty < 1 \iff |a| < 0.7", CAM), (r"\|T\|_1 < 1 \iff |a| < 0.5", XANH), td="Find the parameter", nghi=0.9)
-        self.het_hinh()
+        self.mo("Almost the same system", [he("x_1 & + x_2 & = 2", "x_1 & + 1.001x_2 & = 2.001") + r"\qquad" + he("x_1 & + x_2 & = 2", "x_1 & + 1.001x_2 & = 2.002")],
+                "Only one digit is different, in the third decimal. How different can the two solutions be?")
         self.bang_rong()
-        self.canh("Norms also measure rounding. ^Round every entry of a vector to three decimals. ^Each entry moves by at most 0.0005. ^In the infinity norm, the whole vector moves by at most 0.0005, however long it is. ^In the one norm, the errors add up: n times as much.",
-                  None, None, r"|\Delta x_k| \le 0.0005", (r"\|\Delta X\|_\infty \le 0.0005", CAM), (r"\|\Delta X\|_1 \le n\times 0.0005", XANH), td="Rounding a whole vector", nghi=0.8)
-        self.nho([r"\|A\|_\infty = \text{largest row sum}", r"\|A\|_1 = \text{largest column sum}", r"\text{rounding: } \|\Delta X\|_\infty \le \text{half a unit}"],
-                 "To recap. ^Infinity: rows. ^One: columns. ^And in the infinity norm, rounding costs at most half a unit, for the whole vector.")
-        self.luyen([r"T = " + mt("0.3 a 0.2; 0.1 0.4 a; 0.2 -0.5 0.1")], "For which a is the ∞-norm below 1? And the 1-norm?", "Your turn. For which a is each norm below one?")
+        self.canh("The first system has the solution 1, 1. ^You can check it in your head. ^The second one has the solution 0, 2. ^We changed the right side by 0.05 percent, ^and the solution changed by 100 percent.",
+                  (r"X = (1,\ 1)", XANH), None, (r"\tilde X = (0,\ 2)", DO), r"\frac{\|\Delta B\|}{\|B\|} = \frac{0.001}{2.001} \approx 0.05\%", (r"\frac{\|\Delta X\|}{\|X\|} = \frac{1}{1} = 100\%", DO), td="Compare the solutions", nghi=0.8)
+        self.het_hinh()
+        self.bang(-6.3, 5.6)
+        D = DoThi((-0.6, 2.6), (-0.5, 2.7), khung=(0.6, 6.4, -3.2, 2.4), so=())
+        s1 = lambda x: 2 - x
+        s2 = lambda x: 2 - x + 0.28 * (x - 1)
+        s3 = lambda x: 2 - x + 0.28 * x
+        self.canh("Here is the reason, drawn with a larger angle so that we can see it. ^Each equation is a line. The two lines are almost parallel. ^Move one of them just a little, ^and the crossing point slides far away.",
+                  [FadeIn(D.hinh)], [Create(D.cong(s1, XANH)), Create(D.cong(s2, CAM)), FadeIn(D.diem(1, 1, XANH, 0.11))], Create(D.cong(s3, DO)), [FadeIn(D.diem(0, 2, DO, 0.11)), Create(Arrow(D.p(.93, 1.2), D.p(.1, 2.05), color=DO, buff=0.05, stroke_width=5))], td="Nearly parallel lines", nghi=0.8)
+        self.canh("In such a system, small changes in the data become big changes in the solution. ^We call it ill-conditioned.", (r"\text{small change in } B", XANH), (r"\Rightarrow \text{big change in } X", DO), nghi=0.7)
+
+        self.het_hinh()
+        self.bang_rong(co=54)
+        self.canh("One number measures this: ^the norm of A, times the norm of its inverse. ^The relative error of X is at most k times the relative error of B. ^For our matrix, the norm of A is 2.001, and the norm of the inverse is 2001. ^So k is about 4004. That is a lot.",
+                  None, (r"k(A) = \|A\|\,\|A^{-1}\|", XANH), r"\frac{\|\Delta X\|}{\|X\|} \le k(A)\,\frac{\|\Delta B\|}{\|B\|}", r"\|A\|_\infty = 2.001,\quad \|A^{-1}\|_\infty = 2001", (r"k_\infty(A) = 4004.001", DO), td="The condition number", nghi=0.9)
+        self.canh("A good matrix has k close to one. ^For this one, k is only 2.6. ^So an error of 1 percent in B gives at most 2.6 percent in X.",
+                  None, [r"~A = " + mt("4 1 0; 1 4 1; 0 1 4"), r"k_\infty(A) = 6\times\frac37 = \frac{18}{7} \approx 2.6"], (r"1\% \;\to\; \text{at most } 2.6\%", LUC), td="A good matrix", nghi=0.8)
+
+        self.het_hinh()
+        self.bang_rong(co=54)
+        self.canh("Now rounding. ^Every number in your calculator is already rounded, so there is always a small error in the data. ^Here is a useful rule. If k is about ten to the power p, you can lose p digits. ^With k about 4000, that is almost four digits. ^If you work with five digits, only one of them is left.",
+                  None, None, (r"k \approx 10^p \;\Rightarrow\; \text{lose about } p \text{ digits}", XANH), r"k \approx 4\times 10^3 \;\Rightarrow\; 3 \text{ to } 4 \text{ digits lost}", (r"5 \text{ digits in} \;\to\; 1 \text{ or } 2 \text{ digits out}", DO), td="Rounding: how many digits are lost?", nghi=0.9)
+        self.canh("And looks can deceive. ^This matrix has small, simple entries. ^But its condition number is 748. ^Write one third as 0.333, and the solution already moves.",
+                  None, r"~H_3 = \begin{bmatrix}1&\frac12&\frac13\\[6pt] \frac12&\frac13&\frac14\\[6pt] \frac13&\frac14&\frac15\end{bmatrix}", (r"k_\infty(H_3) = \frac{11}{6}\times 408 = 748", DO), None, td="Looks can deceive", nghi=0.8)
+        self.nho([r"k(A) = \|A\|\,\|A^{-1}\| \ge 1", r"\text{error in } X \le k \times \text{error in } B", r"k \approx 10^p:\ \text{about } p \text{ digits lost}"],
+                 "To recap. ^The condition number is the norm of A, times the norm of the inverse. ^It multiplies the relative error. ^And it tells you how many digits you can lose.")
+        self.luyen([r"A = " + mt("3 1; 1 2") + r",\quad B = " + cot(4, 3), r"|\Delta b_i| \le 0.03"], "Bound the relative error of X in the ∞-norm.", "Your turn. Compute k, and bound the relative error of X.")

@@ -2,27 +2,27 @@
 
 ## Title
 
-Jacobi diverges? Swap the equations | Numerical Methods 2.9
+Gauss–Seidel: use the new values right away | Numerical Methods 2.9
 
 ## Description
 
-The same two equations, written in a different order: one order explodes, the other converges. Learn to spot the right order in seconds, and see how a diverging iteration also blows up every rounding error.
+Gauss–Seidel changes one small thing in Jacobi's method: use each new value as soon as you have it. The same system now needs 4 steps instead of 6, and fewer calculator memories. See the comparison and round the final answer safely.
 
 0:00 The problem
-0:24 Why?
-0:36 Swap
-1:02 Three steps
-1:14 Rounding: it grows, too
-1:39 Remember
+0:36 On a calculator
+0:50 Iterate
+1:06 Jacobi or Gauss–Seidel?
+1:24 Rounding: write the zeros
+2:02 Remember
 
-Practice: 2x₁ + 7x₂ = 9, 6x₁ − x₂ = 5. Put the equations in the right order, then compute X⁽³⁾ from zero. Leave your answer in the comments!
+Practice: 8x₁ + x₂ − x₃ = 8, x₁ − 7x₂ + 2x₃ = −4, 2x₁ + x₂ + 9x₃ = 12. From zero, compute X⁽²⁾ by Gauss–Seidel. Leave your answer in the comments!
 
 #numericalmethods #math
 
 ## Tags
 
-numerical methods, numerical analysis, jacobi method, divergence, diagonal dominance, reorder equations, iterative methods, worked example, math animation, manim
+numerical methods, numerical analysis, gauss seidel, jacobi method, iterative methods, convergence speed, linear systems, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: Swap: x₁ = (5 + x₂)/6, x₂ = (9 − 2x₁)/7. X⁽¹⁾ = (0.833333, 1.285714), X⁽²⁾ = (1.047619, 1.047619), X⁽³⁾ = (1.007937, 0.986395). Exact: (1, 1).
+Practice answer: X⁽¹⁾ = (1, 0.714286, 1.031746), X⁽²⁾ = (1.039683, 1.014739, 0.989544). The exact solution is (1, 1, 1).

@@ -58,13 +58,12 @@ One playlist per chapter, in this order.
 2. LU factorization (Doolittle), step by step | Numerical Methods 2.2
 3. LU: one factorization, many right-hand sides | Numerical Methods 2.3
 4. Cholesky factorization of a 3×3 matrix | Numerical Methods 2.4
-5. Positive definite? Find the parameter | Numerical Methods 2.5
-6. Vector and matrix norms in one minute | Numerical Methods 2.6
-7. Condition number: a 0.05% change, a 100% error | Numerical Methods 2.7
-8. Jacobi iteration, with the error after each step | Numerical Methods 2.8
-9. Jacobi diverges? Swap the equations | Numerical Methods 2.9
-10. Gauss–Seidel: use the new values right away | Numerical Methods 2.10
-11. Temperature of a plate from its edges | Numerical Methods 2.11
+5. Vector and matrix norms in one minute | Numerical Methods 2.5
+6. Condition number: a 0.05% change, a 100% error | Numerical Methods 2.6
+7. Jacobi iteration, with the error after each step | Numerical Methods 2.7
+8. Jacobi diverges? Swap the equations | Numerical Methods 2.8
+9. Gauss–Seidel: use the new values right away | Numerical Methods 2.9
+10. Temperature of a plate from its edges | Numerical Methods 2.10
 
 ### 3. Interpolation and Curve Fitting
 

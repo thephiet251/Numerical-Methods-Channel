@@ -2,28 +2,27 @@
 
 ## Title
 
-Jacobi iteration, with the error after each step | Numerical Methods 2.8
+Jacobi diverges? Swap the equations | Numerical Methods 2.8
 
 ## Description
 
-Solve a 3×3 system without elimination: solve each equation for its own unknown and repeat. Check diagonal dominance, use the calculator, stop when the error is below 10⁻³, and avoid breaking that promise when you round the answer.
+The same two equations, written in a different order: one order explodes, the other converges. Learn to spot the right order in seconds, and see how a diverging iteration also blows up every rounding error.
 
 0:00 The problem
-0:10 Check the diagonal
-0:25 Solve for the diagonal
-0:48 On a calculator
-1:00 Iterate
-1:21 Rounding the answer
-1:49 Remember
+0:24 Why?
+0:36 Swap
+1:02 Three steps
+1:14 Rounding: it grows, too
+1:39 Remember
 
-Practice: 8x₁ + x₂ − x₃ = 8, x₁ − 7x₂ + 2x₃ = −4, 2x₁ + x₂ + 9x₃ = 12. From X⁽⁰⁾ = 0, compute X⁽³⁾ and bound its error. Leave your answer in the comments!
+Practice: 2x₁ + 7x₂ = 9, 6x₁ − x₂ = 5. Put the equations in the right order, then compute X⁽³⁾ from zero. Leave your answer in the comments!
 
 #numericalmethods #math
 
 ## Tags
 
-numerical methods, numerical analysis, jacobi method, iterative methods, diagonal dominance, a posteriori error, linear systems, worked example, math animation, manim
+numerical methods, numerical analysis, jacobi method, divergence, diagonal dominance, reorder equations, iterative methods, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: q = 3/7. X⁽¹⁾ = (1, 0.571429, 1.333333), X⁽²⁾ = (1.095238, 1.095238, 1.047619), X⁽³⁾ = (0.994048, 1.027211, 0.968254). Largest change 0.101190, so the error is at most 0.75 × 0.101190 ≤ 0.076.
+Practice answer: Swap: x₁ = (5 + x₂)/6, x₂ = (9 − 2x₁)/7. X⁽¹⁾ = (0.833333, 1.285714), X⁽²⁾ = (1.047619, 1.047619), X⁽³⁾ = (1.007937, 0.986395). Exact: (1, 1).
