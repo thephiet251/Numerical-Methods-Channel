@@ -1,0 +1,151 @@
+1
+00:00:00,000 --> 00:00:04,678
+Often the matrix stays the same, and only the right side changes.
+
+2
+00:00:04,708 --> 00:00:07,576
+New prices, new loads, new measurements.
+
+3
+00:00:07,606 --> 00:00:09,677
+Do not start again each time.
+
+4
+00:00:10,133 --> 00:00:11,013
+Factor once.
+
+5
+00:00:11,043 --> 00:00:15,183
+First row of U, then the multipliers 2 and −1.
+
+6
+00:00:15,213 --> 00:00:19,808
+Second row of U: 1 and 2, and the multiplier −3.
+
+7
+00:00:19,838 --> 00:00:21,325
+The corner is 3.
+
+8
+00:00:22,133 --> 00:00:23,398
+First right side.
+
+9
+00:00:23,428 --> 00:00:25,759
+Down with L: 8, 3, 6.
+
+10
+00:00:25,789 --> 00:00:28,119
+Up with U: 2, −1, 1.
+
+11
+00:00:28,567 --> 00:00:29,948
+Second right side.
+
+12
+00:00:29,978 --> 00:00:32,300
+The factors are already there.
+
+13
+00:00:32,330 --> 00:00:35,123
+Down: −5, 0, −3.
+
+14
+00:00:35,153 --> 00:00:37,083
+Up: −1, 2, 0.
+
+15
+00:00:37,113 --> 00:00:40,377
+Two short substitutions, and nothing else.
+
+16
+00:00:41,700 --> 00:00:43,231
+How much do you save?
+
+17
+00:00:43,261 --> 00:00:47,321
+Factoring takes about two thirds of n cubed operations.
+
+18
+00:00:47,351 --> 00:00:50,593
+A pair of substitutions takes two n squared.
+
+19
+00:00:50,623 --> 00:00:56,987
+For a thousand unknowns, that is 667 million, against 2 million.
+
+20
+00:00:58,300 --> 00:00:59,676
+When does it fail?
+
+21
+00:00:59,706 --> 00:01:02,488
+Take this matrix with a parameter m.
+
+22
+00:01:02,518 --> 00:01:04,987
+The second pivot is m minus 2.
+
+23
+00:01:05,017 --> 00:01:07,955
+We divide by it, so m must not be 2.
+
+24
+00:01:08,667 --> 00:01:10,253
+Look at m equals 2.
+
+25
+00:01:10,283 --> 00:01:14,026
+After the first column, the second pivot is zero.
+
+26
+00:01:14,056 --> 00:01:20,647
+We cannot divide by it, so plain LU stops here, even though this matrix is invertible.
+
+27
+00:01:21,467 --> 00:01:22,994
+A note for students.
+
+28
+00:01:23,024 --> 00:01:25,174
+This course skips that case.
+
+29
+00:01:25,204 --> 00:01:28,367
+If you meet it, look up LU with pivoting.
+
+30
+00:01:28,397 --> 00:01:30,781
+The idea is to swap rows first.
+
+31
+00:01:30,811 --> 00:01:37,010
+P is the matrix that swaps the rows, and then P times A has an LU factorization.
+
+32
+00:01:38,533 --> 00:01:39,193
+To recap.
+
+33
+00:01:39,223 --> 00:01:41,873
+Factor once, and use L and U again.
+
+34
+00:01:41,903 --> 00:01:45,012
+Doolittle needs pivots that are not zero.
+
+35
+00:01:45,042 --> 00:01:48,765
+And if a pivot is zero, look up LU with pivoting.
+
+36
+00:01:49,733 --> 00:01:50,468
+Your turn.
+
+37
+00:01:50,498 --> 00:01:52,379
+For which m does it work?
+
+38
+00:01:52,409 --> 00:01:55,207
+And what are L and U, when m is 5?
