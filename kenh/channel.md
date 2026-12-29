@@ -37,17 +37,18 @@ One playlist per chapter, in this order.
 
 **Playlist title:** Nonlinear Equations | Numerical Methods Chapter 1
 
-**Playlist description:** Isolate a root, then close in on it: bisection, fixed-point iteration and Newton's method, each with its error bound.
+**Playlist description:** See what rounding does to an answer. Then isolate a root and close in on it: bisection, fixed-point iteration and Newton's method, each with its error bound.
 
-1. Where are the roots? Isolating intervals | Numerical Methods 1.1
-2. How good is an approximate root? | Numerical Methods 1.2
-3. Bisection: halve the interval, five times | Numerical Methods 1.3
-4. Bisection: how many steps do you need? | Numerical Methods 1.4
-5. Fixed-point iteration: which form x = g(x) works? | Numerical Methods 1.5
-6. Fixed-point iteration: error and number of steps | Numerical Methods 1.6
-7. Newton's method: which end do you start from? | Numerical Methods 1.7
-8. Newton's method: square roots, and 1/7 without dividing | Numerical Methods 1.8
-9. How deep does a floating ball sink? | Numerical Methods 1.9
+1. Rounding errors: which digits can you trust? | Numerical Methods 1.0
+2. Where are the roots? Isolating intervals | Numerical Methods 1.1
+3. How good is an approximate root? | Numerical Methods 1.2
+4. Bisection: halve the interval, five times | Numerical Methods 1.3
+5. Bisection: how many steps do you need? | Numerical Methods 1.4
+6. Fixed-point iteration: which form x = g(x) works? | Numerical Methods 1.5
+7. Fixed-point iteration: error and number of steps | Numerical Methods 1.6
+8. Newton's method: which end do you start from? | Numerical Methods 1.7
+9. Newton's method: square roots, and 1/7 without dividing | Numerical Methods 1.8
+10. How deep does a floating ball sink? | Numerical Methods 1.9
 
 ### 2. Systems of Linear Equations
 
