@@ -8,7 +8,7 @@ from chung.do_thi import DoThi
 THONG_TIN = dict(
     ma="1.4", ten="Fixed-point iteration: which form x = g(x) works?",
     bia=("Fixed-point", "iteration", "which form works?", r"x_{n} = g(x_{n-1})"),
-    mo_ta="Write 5x³ − 20x + 3 = 0 as x = g(x) in three ways. Only one of them works. Watch one form explode to −7·10³⁴ and another run to the wrong root, see on the cobweb why a steep curve throws you out, test the derivative, compute the steps on a calculator, and see why a small rounding error in the middle does not spoil the answer.",
+    mo_ta="Write 5x³ − 20x + 3 = 0 as x = g(x) in three ways. Only one of them works. Watch one form explode to −7·10³⁴ and another run to the wrong root, see on the cobweb why a steep curve throws you out, test the derivative, and compute the steps on a calculator. Then a second example, x = 1/(1 + x²), where the largest slope q is reached inside the interval, not at an end, and the iteration converges for every starting point.",
     luyen="x³ − x − 1 = 0 on [1, 2]. Which form works: x = x³ − 1 or x = ∛(x + 1)? From x₀ = 1.5, compute x₄.",
     dap_an="For x³ − 1 the derivative 3x² is at least 3, so it fails. For ∛(x + 1), |g'| ≤ 1/(3∛4) ≤ 0.211. x₁ = 1.357209, x₂ = 1.330861, x₃ = 1.325884, x₄ = 1.324939.",
     the="fixed point iteration, contraction, cobweb diagram, convergence, nonlinear equations")
@@ -17,9 +17,22 @@ g = lambda x: (5 * x**3 + 3) / 20
 X = [0.75]
 for _ in range(5):
     X.append(g(X[-1]))
-Y = [0.26]
-for _ in range(3):
-    Y.append(g(Y[-1]))
+# Ví dụ hai: x^3 + x - 1 = 0 viết thành x = 1/(1 + x^2), |g'| lớn nhất ở bên trong [0, 1]
+h = lambda x: 1 / (1 + x * x)
+dh = lambda x: 2 * x / (1 + x * x) ** 2
+XM = 1 / 3**0.5
+_t = np.linspace(0, 1, 10001)
+assert abs(_t[dh(_t).argmax()] - XM) < 1e-4 and abs(dh(XM) - 3 * 3**0.5 / 8) < 1e-12
+assert dh(0) == 0 and dh(1) == 0.5 and 0.6495 < dh(XM) < 0.6496 and f"{XM:.3f}" == "0.577"
+assert h(_t).min() == 0.5 and h(_t).max() == 1
+CHAY = {}
+for x0 in (0, 0.3, 1):
+    d = [x0]
+    for _ in range(25):
+        d.append(h(d[-1]))
+    CHAY[x0] = d
+    assert f"{d[25]:.4f}" == "0.6823"
+
 # Hai dạng không dùng được
 g1 = lambda x: 5 * x**3 - 19 * x + 3
 g2 = lambda x: np.cbrt((20 * x - 3) / 5)
@@ -85,13 +98,26 @@ class Bai1_4(Bai):
         t = self.bang_so(["n", "x_n", "|x_n - x_{n-1}|"], [[str(n), (f"{X[n]:.6f}", LUC if n == 5 else MUC), "" if n == 0 else f"{abs(X[n] - X[n - 1]):.6f}"] for n in range(6)], (1, 3, 3.4), x=-3.8, co=52, cao=0.8)
         self.canh("Now compute. Type 0.75 and equals. Then type the formula with Ans, and keep pressing equals. ^The changes shrink quickly. ^After five steps, the first six decimals hardly move. ^The root is about 0.1509.",
                   [FadeIn(t[0]), FadeIn(t[1])], [FadeIn(t[2]), FadeIn(t[3]), FadeIn(t[4])], [FadeIn(t[5]), FadeIn(t[6])], None, td="Compute with Ans", nghi=0.8)
+        # q đạt ở bên trong đoạn
         self.het_hinh()
-        t = self.bang_so(["n", r"\text{exact steps}", r"x_1 \text{ rounded}"], [[str(n), f"{X[n]:.6f}", (f"{Y[n - 1]:.6f}" if n > 1 else "0.26", CAM)] for n in range(1, 5)], (1, 3.4, 3.4), x=-3.9, co=52, cao=0.85)
-        self.canh("What if you round in the middle? ^Suppose you write 0.26 instead of the full first step. ^The next step is a little off. ^But the error is multiplied by a small slope each time, ^and by step four, both columns agree to six decimals.",
-                  FadeIn(t[0]), FadeIn(t[1]), FadeIn(t[2]), FadeIn(t[3]), FadeIn(t[4]), td="Rounding in the middle", nghi=0.6)
-        assert f"{X[4]:.5f}" == f"{Y[3]:.5f}"
-        self.canh("A convergent iteration repairs its own rounding errors. ^But the last step cannot be repaired, so keep all the digits there.",
-                  None, FadeIn(chu("Early rounding is repaired. The last step is not.", 36, LUC).move_to([0, -2.6, 0])), nghi=0.9)
-        self.nho([r"|g'(x)| \le q < 1 \text{ on } [a,b]", r"g([a,b]) \subset [a,b]", "#The iteration repairs early rounding errors."],
-                 "To recap. ^Choose the form where the slope of g is below one. ^Check that g stays inside the interval. ^And do not worry about small rounding errors early on.")
+        self.bang_rong(co=54, buff=0.3)
+        self.canh("One more example, with a trap. ^Take x cubed plus x, equal to 1, on the interval from 0 to 1. ^Write it as x equals one over 1 plus x squared. ^Here is the derivative. ^At 0 it is 0. At 1 its size is one half. ^So is q one half? No. The largest slope may be inside the interval.",
+                  r"x^3 + x - 1 = 0 \text{ on } [0,1]", (r"x = g(x) = \frac{1}{1+x^2}", XANH), r"g'(x) = \frac{-2x}{(1+x^2)^2}", r"|g'(0)| = 0, \qquad |g'(1)| = 0.5", (r"q = 0.5\,? \quad\times", DO), td="Where is the largest slope?", nghi=0.9)
+        self.het_hinh()
+        self.bang(co=46, buff=0.26)
+        D = DoThi((0, 1), (0, 0.78), khung=(1.1, 6.2, -2.9, 2.2), so=(1,))
+        self.canh("Draw the size of the derivative. ^It rises, reaches a top, and comes down again. ^To find the top, set the second derivative to zero. ^That gives x equal to one over root 3, about 0.577, and it is inside the interval. ^The value there is 3 root 3 over 8, which is 0.6495. ^Round it up: q is 0.65.",
+                  [FadeIn(D.hinh), FadeIn(D.nhan("y=|g'(x)|", 0.3, dh(.3), UL, XANH, 32, 0.12))], [Create(D.cong(dh)), FadeIn(D.diem(1, 0.5, DO)), FadeIn(D.nhan("0.5", 1, 0.5, DOWN, DO, 32, 0.2))],
+                  r"g''(x) = \frac{6x^2-2}{(1+x^2)^3} = 0", [r"x = \tfrac{1}{\sqrt3} \approx 0.577 \in (0,1)", FadeIn(D.giong(XM, dh(XM), LUC)), FadeIn(D.nhan(r"\tfrac{1}{\sqrt3}", XM, 0, DOWN, LUC, 38, 0.24))],
+                  [r"|g'(\tfrac{1}{\sqrt3})| = \tfrac{3\sqrt3}{8} = 0.6495\ldots", FadeIn(D.diem(XM, dh(XM), LUC)), FadeIn(D.nhan("0.6495", XM, dh(XM), UP, LUC, 32))], (r"q = 0.65 < 1", LUC), td="Look inside: g″(x) = 0", nghi=0.9)
+        self.het_hinh()
+        self.bang_rong(co=56, buff=0.4)
+        self.canh("Now the second condition. ^g goes down from 1 to one half, so it stays inside the interval. ^Both conditions hold: q is below one, and g maps the interval into itself. ^So the iteration converges, for every starting point in the interval.",
+                  r"g([0,1]) = [\tfrac12,\,1] \subset [0,1]", (r"q = 0.65 < 1 \;\text{ and }\; g([0,1]) \subset [0,1]", XANH), (r"\Rightarrow\; x_n \to \bar x \;\text{ for every } x_0 \in [0,1]", LUC), td="Conclusion", nghi=1)
+        self.het_hinh()
+        t = self.bang_so(["n", "x_0 = 0", "x_0 = 0.3", "x_0 = 1"], [[str(n), *[(f"{CHAY[k][n]:.4f}" if n else f"{k:g}", LUC if n == 25 else MUC) for k in CHAY]] for n in (0, 1, 2, 5, 10, 25)], (1.2, 2.8, 2.8, 2.8), x=-4.8, co=50, cao=0.76)
+        self.canh("Let's check. Start from 0, from 0.3, and from 1. ^The first steps are very different. ^But the columns come together, ^and after 25 steps, all three give 0.6823.",
+                  [FadeIn(t[0]), FadeIn(t[1])], [FadeIn(t[2]), FadeIn(t[3])], [FadeIn(t[4]), FadeIn(t[5])], FadeIn(t[6]), td="Any starting point works", nghi=0.9)
+        self.nho([r"q = \max_{[a,b]} |g'(x)| < 1", r"\text{check both ends, and } g''(x) = 0 \text{ inside}", r"g([a,b]) \subset [a,b] \;\Rightarrow\; \text{converges for every } x_0"],
+                 "To recap. ^Choose the form where the largest slope, q, is below one. ^Look for it at both ends, and also inside, where the second derivative is zero. ^And if g stays inside the interval, the iteration converges for every starting point.")
         self.luyen([r"x^3 - x - 1 = 0 \quad\text{on } [1,2]", r"x = x^3 - 1 \quad\text{or}\quad x = \sqrt[3]{x+1}\,?"], "Which form works? From x₀ = 1.5, compute x₄.", "Your turn. Which form works? Start from 1.5, and compute x₄.")
