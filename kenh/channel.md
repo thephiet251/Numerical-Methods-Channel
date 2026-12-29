@@ -58,7 +58,7 @@ One playlist per chapter, in this order.
 2. LU factorization (Doolittle), step by step | Numerical Methods 2.2
 3. LU: one factorization, many right-hand sides | Numerical Methods 2.3
 4. Cholesky factorization of a 3×3 matrix | Numerical Methods 2.4
-5. Vector and matrix norms in one minute | Numerical Methods 2.5
+5. Vector and matrix norms: rows or columns? | Numerical Methods 2.5
 6. Condition number: a 0.05% change, a 100% error | Numerical Methods 2.6
 7. Jacobi iteration, with the error after each step | Numerical Methods 2.7
 8. Jacobi diverges? Swap the equations | Numerical Methods 2.8
