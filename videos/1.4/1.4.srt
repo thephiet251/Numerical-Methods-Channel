@@ -1,0 +1,315 @@
+1
+00:00:00,000 --> 00:00:02,910
+Here is a method that needs almost no work.
+
+2
+00:00:02,940 --> 00:00:06,671
+Put x alone on one side, and just keep pressing equals.
+
+3
+00:00:06,701 --> 00:00:10,637
+But there are many ways to do that, and most of them fail.
+
+4
+00:00:11,100 --> 00:00:14,737
+Here are three ways to write the same equation.
+
+5
+00:00:14,767 --> 00:00:16,298
+Add x to both sides.
+
+6
+00:00:16,328 --> 00:00:18,015
+Or solve for the cube.
+
+7
+00:00:18,045 --> 00:00:19,731
+Or solve for 20 x.
+
+8
+00:00:20,433 --> 00:00:23,775
+Try all three from 0.75.
+
+9
+00:00:23,805 --> 00:00:25,420
+Watch the first one.
+
+10
+00:00:25,450 --> 00:00:28,545
+It jumps to −9.14.
+
+11
+00:00:28,575 --> 00:00:30,108
+Then to minus 3642.
+
+12
+00:00:30,138 --> 00:00:33,397
+Then to minus 240 billion.
+
+13
+00:00:33,427 --> 00:00:40,059
+The next one has 35 digits, and one step later, the calculator gives up.
+
+14
+00:00:40,089 --> 00:00:40,963
+Math error.
+
+15
+00:00:40,993 --> 00:00:42,526
+This is divergence.
+
+16
+00:00:43,333 --> 00:00:46,518
+The second one also runs away from our root.
+
+17
+00:00:46,548 --> 00:00:52,216
+Every step takes it further from 0.15, and out of the interval.
+
+18
+00:00:52,246 --> 00:00:54,408
+It ends at 1.92.
+
+19
+00:00:54,438 --> 00:00:57,330
+That is a root, but not the one we want.
+
+20
+00:00:57,360 --> 00:01:03,613
+Only the third one settles down inside the interval, at 0.1509.
+
+21
+00:01:05,033 --> 00:01:07,230
+Why does the first form explode?
+
+22
+00:01:07,260 --> 00:01:10,153
+Draw the line y equals x, and the curve g.
+
+23
+00:01:10,183 --> 00:01:11,754
+They cross at the root.
+
+24
+00:01:11,784 --> 00:01:15,164
+Start at 0.15, almost on the root.
+
+25
+00:01:15,194 --> 00:01:18,017
+Go to the curve, then across to the line.
+
+26
+00:01:18,047 --> 00:01:28,107
+The curve is steep, so the next step throws us to the other side, and the one after that throws us out of the picture, to 5.78.
+
+27
+00:01:28,933 --> 00:01:30,260
+Look at the error.
+
+28
+00:01:30,290 --> 00:01:32,521
+It was less than a thousandth.
+
+29
+00:01:32,551 --> 00:01:38,022
+Then 0.016, then 0.3, then 5.6.
+
+30
+00:01:38,052 --> 00:01:41,639
+Every step makes it about 19 times bigger.
+
+31
+00:01:43,167 --> 00:01:44,506
+Now the third form.
+
+32
+00:01:44,536 --> 00:01:45,876
+This curve is flat.
+
+33
+00:01:45,906 --> 00:01:49,047
+Go up to the curve, then across to the line.
+
+34
+00:01:49,077 --> 00:01:49,840
+And repeat.
+
+35
+00:01:49,870 --> 00:01:52,651
+Each step brings us closer to the root.
+
+36
+00:01:53,367 --> 00:01:55,585
+So the test is the slope of g.
+
+37
+00:01:55,615 --> 00:01:59,481
+It must be below one in size, on the whole interval.
+
+38
+00:01:59,511 --> 00:02:02,029
+And g must not leave the interval.
+
+39
+00:02:02,059 --> 00:02:08,698
+For the third form, the slope is three quarters x squared, at most 0.75.
+
+40
+00:02:08,728 --> 00:02:09,747
+That is our q.
+
+41
+00:02:09,777 --> 00:02:14,243
+And g stays between 0.15 and 0.4.
+
+42
+00:02:15,067 --> 00:02:17,157
+The first form fails the test.
+
+43
+00:02:17,187 --> 00:02:22,034
+Its slope is at least 4 in size, and about 19 near the root.
+
+44
+00:02:23,333 --> 00:02:24,231
+Now compute.
+
+45
+00:02:24,261 --> 00:02:27,167
+Type 0.75 and equals.
+
+46
+00:02:27,197 --> 00:02:31,803
+Then type the formula with Ans, and keep pressing equals.
+
+47
+00:02:31,833 --> 00:02:33,889
+The changes shrink quickly.
+
+48
+00:02:33,919 --> 00:02:37,984
+After five steps, the first six decimals hardly move.
+
+49
+00:02:38,014 --> 00:02:41,693
+The root is about 0.1509.
+
+50
+00:02:43,000 --> 00:02:45,271
+One more example, with a trap.
+
+51
+00:02:45,301 --> 00:02:50,488
+Take x cubed plus x, equal to 1, on the interval from 0 to 1.
+
+52
+00:02:50,518 --> 00:02:54,246
+Write it as x equals one over 1 plus x squared.
+
+53
+00:02:54,276 --> 00:02:56,011
+Here is the derivative.
+
+54
+00:02:56,041 --> 00:02:57,468
+At 0 it is 0.
+
+55
+00:02:57,498 --> 00:02:59,616
+At 1 its size is one half.
+
+56
+00:02:59,646 --> 00:03:00,920
+So is q one half?
+
+57
+00:03:00,950 --> 00:03:01,150
+No.
+
+58
+00:03:01,180 --> 00:03:04,602
+The largest slope may be inside the interval.
+
+59
+00:03:06,000 --> 00:03:08,208
+Draw the size of the derivative.
+
+60
+00:03:08,238 --> 00:03:11,426
+It rises, reaches a top, and comes down again.
+
+61
+00:03:11,456 --> 00:03:14,994
+To find the top, set the second derivative to zero.
+
+62
+00:03:15,024 --> 00:03:22,549
+That gives x equal to one over root 3, about 0.577, and it is inside the interval.
+
+63
+00:03:22,579 --> 00:03:28,634
+The value there is 3 root 3 over 8, which is 0.6495.
+
+64
+00:03:28,664 --> 00:03:31,293
+Round it up: q is 0.65.
+
+65
+00:03:32,700 --> 00:03:34,509
+Now the second condition.
+
+66
+00:03:34,539 --> 00:03:39,365
+g goes down from 1 to one half, so it stays inside the interval.
+
+67
+00:03:39,395 --> 00:03:44,809
+Both conditions hold: q is below one, and g maps the interval into itself.
+
+68
+00:03:44,839 --> 00:03:49,886
+So the iteration converges, for every starting point in the interval.
+
+69
+00:03:51,400 --> 00:03:52,216
+Let's check.
+
+70
+00:03:52,246 --> 00:03:55,954
+Start from 0, from 0.3, and from 1.
+
+71
+00:03:55,984 --> 00:03:58,422
+The first steps are very different.
+
+72
+00:03:58,452 --> 00:04:05,898
+But the columns come together, and after 25 steps, all three give 0.6823.
+
+73
+00:04:07,300 --> 00:04:07,929
+To recap.
+
+74
+00:04:07,959 --> 00:04:12,106
+Choose the form where the largest slope, q, is below one.
+
+75
+00:04:12,136 --> 00:04:17,895
+Look for it at both ends, and also inside, where the second derivative is zero.
+
+76
+00:04:17,925 --> 00:04:24,123
+And if g stays inside the interval, the iteration converges for every starting point.
+
+77
+00:04:25,100 --> 00:04:25,804
+Your turn.
+
+78
+00:04:25,834 --> 00:04:27,050
+Which form works?
+
+79
+00:04:27,080 --> 00:04:30,425
+Start from 1.5, and compute x₄.
