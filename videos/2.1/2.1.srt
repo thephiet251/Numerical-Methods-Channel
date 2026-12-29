@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:02,301
+Two people solve the same system.
+
+2
+00:00:02,331 --> 00:00:04,278
+Both round to four decimals.
+
+3
+00:00:04,308 --> 00:00:08,163
+One gets the right answer, and the other one gets zero.
+
+4
+00:00:08,193 --> 00:00:09,293
+What went wrong?
+
+5
+00:00:09,767 --> 00:00:13,940
+The exact solution is one third, and two thirds.
+
+6
+00:00:13,970 --> 00:00:16,917
+Now eliminate x₁ the usual way.
+
+7
+00:00:16,947 --> 00:00:26,025
+The pivot is 0.0003, so the factor is 1 over 0.0003.
+
+8
+00:00:26,055 --> 00:00:29,790
+That is 3333.3333.
+
+9
+00:00:30,267 --> 00:00:34,235
+Multiply the first equation by it, and subtract.
+
+10
+00:00:34,265 --> 00:00:36,234
+The numbers become huge.
+
+11
+00:00:36,264 --> 00:00:39,400
+x₂ is 0.6667.
+
+12
+00:00:39,430 --> 00:00:40,733
+So far, so good.
+
+13
+00:00:41,200 --> 00:00:43,056
+Now go back for x₁.
+
+14
+00:00:43,086 --> 00:00:49,315
+Three times 0.6667 is 2.0001.
+
+15
+00:00:49,345 --> 00:00:51,887
+Subtract, and nothing is left.
+
+16
+00:00:51,917 --> 00:00:53,344
+So x₁ is zero.
+
+17
+00:00:53,374 --> 00:00:54,802
+Completely wrong.
+
+18
+00:00:55,700 --> 00:00:57,283
+Look at the damage.
+
+19
+00:00:57,313 --> 00:01:02,205
+x₂ is off by only 0.00003.
+
+20
+00:01:02,235 --> 00:01:09,419
+But in x₁, this error is multiplied by 3 over 0.0003.
+
+21
+00:01:09,449 --> 00:01:11,201
+That is ten thousand.
+
+22
+00:01:11,231 --> 00:01:15,190
+A tiny pivot turns a tiny error into a big one.
+
+23
+00:01:16,600 --> 00:01:20,393
+The second person swaps the two equations first.
+
+24
+00:01:20,423 --> 00:01:24,773
+Now the pivot is 1, the largest number in the column.
+
+25
+00:01:24,803 --> 00:01:28,437
+The factor is 0.0003.
+
+26
+00:01:28,467 --> 00:01:29,711
+Small, not huge.
+
+27
+00:01:30,167 --> 00:01:30,878
+Subtract.
+
+28
+00:01:30,908 --> 00:01:34,505
+x₂ is again 0.6667.
+
+29
+00:01:34,535 --> 00:01:38,791
+And x₁ is 1 minus 0.6667.
+
+30
+00:01:38,821 --> 00:01:42,335
+That is 0.3333.
+
+31
+00:01:42,365 --> 00:01:44,643
+All four decimals are right.
+
+32
+00:01:45,567 --> 00:01:50,375
+The same error in x₂ goes into x₁, but multiplied by 1.
+
+33
+00:01:50,405 --> 00:01:51,681
+So nothing grows.
+
+34
+00:01:53,000 --> 00:01:55,849
+So why should we avoid a tiny pivot?
+
+35
+00:01:55,879 --> 00:01:57,209
+Call the pivot p.
+
+36
+00:01:57,239 --> 00:02:00,008
+To find x₁, we must divide by p.
+
+37
+00:02:00,038 --> 00:02:03,687
+So the error in x₂ is divided by p as well.
+
+38
+00:02:03,717 --> 00:02:08,486
+If p is tiny next to the other numbers, this factor is huge.
+
+39
+00:02:08,516 --> 00:02:13,045
+And the elimination factor m is huge for the same reason.
+
+40
+00:02:14,367 --> 00:02:16,710
+Put the two people side by side.
+
+41
+00:02:16,740 --> 00:02:22,643
+With the tiny pivot, the error grows ten thousand times, and the answer is lost.
+
+42
+00:02:22,673 --> 00:02:26,426
+With pivot 1, the same error stays the same size.
+
+43
+00:02:26,456 --> 00:02:30,505
+So a tiny pivot is not zero, and the method still runs.
+
+44
+00:02:30,535 --> 00:02:34,658
+But dividing by it makes every small rounding error big.
+
+45
+00:02:34,688 --> 00:02:36,438
+That is why we avoid it.
+
+46
+00:02:37,967 --> 00:02:38,620
+To recap.
+
+47
+00:02:38,650 --> 00:02:43,556
+In each column, choose the largest number, in size, as the pivot.
+
+48
+00:02:43,586 --> 00:02:48,493
+Then every factor is at most one, so rounding errors do not grow.
+
+49
+00:02:48,523 --> 00:02:51,910
+And swapping two equations is always allowed.
+
+50
+00:02:52,867 --> 00:02:53,535
+Your turn.
+
+51
+00:02:53,565 --> 00:02:55,629
+Keep three significant digits.
+
+52
+00:02:55,659 --> 00:02:58,213
+Solve it with, and without, swapping.
