@@ -14,11 +14,11 @@ Two error estimates, two jobs. The a priori estimate predicts the number of step
 0:59 Calculator: solve for n
 1:18 A posteriori: when to stop
 1:40 Calculator, way 1: Ans
-1:58 Calculator, way 2: CALC
-2:23 Press CALC, then = = =
-2:54 Compute
-3:27 Rounding: which way?
-3:43 Remember
+1:59 Calculator, way 2: CALC
+2:24 Press CALC, then = = =
+2:55 Compute
+3:28 Rounding: which way?
+3:44 Remember
 
 Practice: x = ln(x + 2) on [1, 2], x₀ = 1, error at most 10⁻³. When can you stop? Leave your answer in the comments!
 

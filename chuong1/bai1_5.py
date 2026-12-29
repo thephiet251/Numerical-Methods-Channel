@@ -40,19 +40,36 @@ class Bai1_5(Bai):
         self.canh("The a posteriori estimate gives a stopping rule. ^We want it to be at most the tolerance. ^The last change must be at most 0.36 over 0.64, times the tolerance. ^That is 0.00005625. ^Round this one down, to be safe.",
                   r"~\frac{q}{1-q}\,|x_n - x_{n-1}| \le 10^{-4}", r"|x_n - x_{n-1}| \le \frac{0.36}{0.64}\times 10^{-4}", r"= 0.00005625", (r"\to\; 0.000056", LUC), td="A posteriori: when to stop", nghi=0.8)
 
-        # Bấm máy bỏ túi
+        # Bấm máy bỏ túi: mọi giá trị xếp thành cột, dấu chấm thập phân thẳng hàng
+        assert f"{abs(X[3] - X[2]):.6f}" == "0.080868"
+        so = lambda v: f"{v:.6f}".rstrip("0")
+        P = r"\boxed{=}"
         self.het_hinh()
-        self.bang_rong(co=54, buff=0.36)
-        self.canh("Now the pocket calculator. The short way uses the Ans key. ^Type 2.5 and press equals. Now Ans holds the starting point. ^Type the formula, with Ans in place of x. ^Then keep pressing equals. Each press is one step.",
-                  r"2.5\;\;\boxed{=} \qquad (\mathrm{Ans} = x_0)", r"5 \div \mathrm{Ans}^2 + 2", [(r"\boxed{=}\;\; 2.8 \qquad \boxed{=}\;\; 2.637755 \qquad \boxed{=}\;\; 2.718623 \;\ldots", LUC)], td="Calculator, way 1: Ans", nghi=0.9)
+        t = self.bang_so([r"\text{type}", r"\text{press}", r"\text{display}", ""],
+                         [["2.5", P, so(2.5), ("x_0", NHAT)], [r"5 \div \mathrm{Ans}^2 + 2", P, (so(X[1]), LUC), ("x_1", NHAT)],
+                          ["", P, (so(X[2]), LUC), ("x_2", NHAT)], ["", P, (so(X[3]), LUC), ("x_3", NHAT)], ["", r"\vdots", r"\vdots", ""]],
+                         (4.4, 1.9, 3.4, 1.6), x=-5.6, y=2.2, co=52, cao=0.86)
+        for h in t[1:4]:
+            h[-2].align_to(t[4][-2], LEFT)
+        self.canh("Now the pocket calculator. The short way uses the Ans key. ^Type 2.5 and press equals. Now Ans holds the starting point. ^Type the formula, with Ans in place of x, and press equals. ^Then keep pressing equals. Each press is one step.",
+                  [FadeIn(t[0]), FadeIn(t[1])], FadeIn(t[2]), [FadeIn(t[3]), FadeIn(t[4]), FadeIn(t[5])], td="Calculator, way 1: Ans", nghi=0.9)
         self.het_hinh()
-        self.bang_rong(co=54, buff=0.3)
+        lenh = MathTex(r"B = 5 \div A^2 + 2 \;:\; \mathrm{Abs}(B - A) \;:\; A = B", font_size=60).move_to([-6.1, 2.05, 0], aligned_edge=LEFT)
+        hang = lambda y, a, b, mau: VGroup(MathTex(a, font_size=50, color=mau).move_to([-6.1, y, 0], aligned_edge=LEFT), MathTex(b, font_size=50, color=mau).move_to([-1.2, y, 0], aligned_edge=LEFT))
         self.canh("But we also need the last change. Let the calculator show it. ^Type three commands in one line, separated by colons. ^The first one computes the new value, B. ^The second one shows the change, from A to B. ^The third one copies B into A, ready for the next step. ^The letters, the colons and these equals signs are typed with the ALPHA key.",
-                  r"B = 5 \div A^2 + 2 \;:\; \mathrm{Abs}(B - A) \;:\; A = B", (r"B = 5 \div A^2 + 2 \qquad \text{new value } x_n", XANH), (r"\mathrm{Abs}(B-A) \qquad \text{change } |x_n - x_{n-1}|", CAM), (r"A = B \qquad \text{get ready for the next step}", MUC), (r"\boxed{\text{ALPHA}} \text{ for } A,\; B,\; :\; \text{ and } =", NHAT), td="Calculator, way 2: CALC", nghi=0.9)
+                  FadeIn(lenh), FadeIn(hang(0.75, r"B = 5 \div A^2 + 2", r"\text{new value } x_n", XANH)), FadeIn(hang(-0.2, r"\mathrm{Abs}(B-A)", r"\text{change } |x_n - x_{n-1}|", CAM)),
+                  FadeIn(hang(-1.15, "A = B", r"\text{ready for the next step}", MUC)), FadeIn(hang(-2.3, r"\boxed{\text{ALPHA}}", r"\text{for } A,\; B,\; :\; \text{ and } =", NHAT)), td="Calculator, way 2: CALC", nghi=0.9)
         self.het_hinh()
-        self.bang_rong(co=54, buff=0.3)
-        self.canh("Press CALC. ^For A, enter 2.5. If it asks for B, just press equals. ^The first value appears: 2.8. Press equals, and you see the change, 0.3. Press again, and A is updated. ^Every step is three displays. Next: 2.637755, and the change is 0.162245. ^Stop when the change is at most 0.000056.",
-                  r"\boxed{\text{CALC}}", r"A?\;\; 2.5\;\boxed{=} \qquad B?\;\;\boxed{=}", [r"\phantom{\boxed{=}}\;\; 2.8 \qquad\;\;\; \boxed{=}\;\; 0.3 \qquad\;\;\; \boxed{=}\;\; 2.8"], r"\boxed{=}\;\; 2.637755 \quad \boxed{=}\;\; 0.162245 \quad \boxed{=}\;\; 2.637755", (r"\text{stop when the change} \le 0.000056", LUC), td="Press CALC, then = = =", nghi=1)
+        k1 = MathTex(r"\boxed{\text{CALC}}\qquad A?\;\; 2.5\;\boxed{=} \qquad B?\;\;\boxed{=}", font_size=52).move_to([-6.1, 2.25, 0], aligned_edge=LEFT)
+        t = self.bang_so(["n", "B = x_n", r"\mathrm{Abs}(B-A)", "A = B"],
+                         [[str(n), (so(X[n]), XANH), (so(abs(X[n] - X[n - 1])), CAM), (so(X[n]), MUC)] for n in (1, 2, 3)] + [[r"\vdots"] * 4],
+                         (1.2, 3.5, 3.7, 3.5), x=-6.1, y=1.2, co=52, cao=0.78)
+        for c in (1, 2, 3):
+            for h in t[1:3]:
+                h[c].align_to(t[3][c], LEFT)
+        dung = MathTex(r"\text{stop when } \mathrm{Abs}(B-A) \le 0.000056", font_size=52, color=LUC).move_to([-6.1, -3.1, 0], aligned_edge=LEFT)
+        self.canh("Press CALC. ^For A, enter 2.5. If it asks for B, just press equals. ^The first value appears: 2.8. ^Press equals, and you see the change, 0.3. ^Press again, and A is updated. ^So every row is three presses. Next: 2.637755, ^and the change is 0.162245. ^Stop when the change is at most 0.000056.",
+                  FadeIn(k1[0]), None, [FadeIn(t[0]), FadeIn(t[1][0]), FadeIn(t[1][1])], FadeIn(t[1][2]), FadeIn(t[1][3]), [FadeIn(t[2][0]), FadeIn(t[2][1])], [FadeIn(t[2][2]), FadeIn(t[2][3]), FadeIn(t[3]), FadeIn(t[4])], FadeIn(dung), td="Press CALC, then = = =", nghi=1)
 
         self.het_hinh()
         ht = [0, 1, 2, 3, None, N - 2, N - 1, N]
