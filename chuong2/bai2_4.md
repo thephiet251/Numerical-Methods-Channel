@@ -14,9 +14,9 @@ A symmetric positive definite matrix has its own shortcut: A = BBᵀ, with one t
 0:46 When does B exist?
 1:06 When it fails
 1:19 Take the positive root
-1:42 The diagonal and det A
-2:10 Solve: down, then up
-2:21 Remember
+1:43 The diagonal and det A
+2:11 Solve: down, then up
+2:22 Remember
 
 Practice: Solve AX = B by Cholesky with A = [4 2 2; 2 5 3; 2 3 6], B = (4, 0, 5). What is det A? Leave your answer in the comments!
 

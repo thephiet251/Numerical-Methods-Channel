@@ -53,13 +53,17 @@ class Bai2_4(Bai):
                   r"A = " + mt("1 2; 2 1"), r"D_1 = 1,\qquad D_2 = 1 - 4 = -3 < 0", (r"b_{22} = \sqrt{1 - 2^2} = \sqrt{-3} \quad\text{no real } B", DO), td="When it fails", nghi=0.8)
 
         # Thói quen chọn căn dương
+        self.het_hinh()
+        self.bang_rong(co=56)
         self.canh("Now, which root do we take? ^The first square is 4, so the root can be 2 or −2. ^If you take −2, the whole first column of B changes sign, ^and B times B transposed is still A. ^So the habit is simple: always take the positive root. Then there is exactly one B, and everyone gets the same answer.",
-                  r"~b_{11}^2 = 4 \;\Rightarrow\; b_{11} = 2 \;\text{ or }\; {-2}", r"B = " + mt("2 0 0; 1 3 0; -1 2 1") + r"\quad\text{or}\quad " + mt("-2 0 0; -1 3 0; 1 2 1"), r"BB^T = A \;\text{ both times}", (r"\text{Habit: } b_{ii} > 0 \;\Rightarrow\; \text{only one } B", LUC), td="Take the positive root", nghi=0.9)
+                  r"b_{11}^2 = 4 \;\Rightarrow\; b_{11} = 2 \;\text{ or }\; {-2}", r"B = " + mt("2 0 0; 1 3 0; -1 2 1") + r"\quad\text{or}\quad " + mt("-2 0 0; -1 3 0; 1 2 1"), r"BB^T = A \;\text{ both times}", (r"\text{Habit: } b_{ii} > 0 \;\Rightarrow\; \text{only one } B", LUC), td="Take the positive root", nghi=0.9)
         assert (np.array([[-2, 0, 0], [-1, 3, 0], [1, 2, 1]]) @ np.array([[-2, 0, 0], [-1, 3, 0], [1, 2, 1]]).T == A).all()
 
         # Đường chéo và det A
+        self.het_hinh()
+        self.bang_rong(co=56)
         self.canh("The diagonal of B also gives the determinant of A. ^The determinant of B is the product of its diagonal, and B transposed has the same one. ^So the determinant of A is that product, squared. ^2 times 3 times 1 is 6, and 6 squared is 36. ^The same is true for each corner. So divide each corner determinant by the one before, take the root, and you get the diagonal of B.",
-                  r"~\det A = \det B \cdot \det B^T", (r"\det A = (b_{11}\,b_{22}\,b_{33})^2", XANH), (r"\det A = (2\cdot 3\cdot 1)^2 = 36", LUC), (r"b_{kk} = \sqrt{\frac{D_k}{D_{k-1}}}:\quad b_{22} = \sqrt{\tfrac{36}{4}} = 3,\quad b_{33} = \sqrt{\tfrac{36}{36}} = 1", CAM), td="The diagonal and det A", nghi=0.9)
+                  r"\det A = \det B \cdot \det B^T", (r"\det A = (b_{11}\,b_{22}\,b_{33})^2", XANH), (r"\det A = (2\cdot 3\cdot 1)^2 = 36", LUC), (r"b_{kk} = \sqrt{\frac{D_k}{D_{k-1}}}:\quad b_{22} = \sqrt{\tfrac{36}{4}} = 3,\quad b_{33} = \sqrt{\tfrac{36}{36}} = 1", CAM), td="The diagonal and det A", nghi=0.9)
 
         self.het_hinh()
         self.bang_rong(co=52)
