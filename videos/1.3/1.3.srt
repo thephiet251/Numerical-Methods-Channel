@@ -1,0 +1,271 @@
+1
+00:00:00,000 --> 00:00:02,749
+Bisection is the simplest method there is.
+
+2
+00:00:02,779 --> 00:00:07,117
+Cut the interval in half, keep the half with the root, and repeat.
+
+3
+00:00:07,147 --> 00:00:11,021
+And you can tell how many steps you need, before you start.
+
+4
+00:00:11,500 --> 00:00:12,800
+Here is the curve.
+
+5
+00:00:12,830 --> 00:00:14,499
+At 0, f is negative.
+
+6
+00:00:14,529 --> 00:00:16,198
+At 1, it is positive.
+
+7
+00:00:16,228 --> 00:00:18,119
+So the root is in between.
+
+8
+00:00:18,149 --> 00:00:19,448
+Take the midpoint.
+
+9
+00:00:19,478 --> 00:00:25,358
+f is positive there, so the root is in the left half, and the right half can go.
+
+10
+00:00:26,167 --> 00:00:30,691
+The rule: the midpoint replaces the end that has the same sign.
+
+11
+00:00:30,721 --> 00:00:33,945
+You never need the value of f, only its sign.
+
+12
+00:00:35,167 --> 00:00:36,584
+Put it in a table.
+
+13
+00:00:36,614 --> 00:00:38,997
+Set the calculator to radians.
+
+14
+00:00:39,027 --> 00:00:42,054
+One half gives plus, so it replaces b.
+
+15
+00:00:42,084 --> 00:00:45,432
+One quarter gives minus, so it replaces a.
+
+16
+00:00:45,462 --> 00:00:47,121
+Three eighths: minus.
+
+17
+00:00:47,151 --> 00:00:48,247
+It replaces a.
+
+18
+00:00:48,277 --> 00:00:50,096
+Seven sixteenths: plus.
+
+19
+00:00:50,126 --> 00:00:52,670
+Thirteen over 32: minus.
+
+20
+00:00:52,700 --> 00:00:56,129
+And x₅ is 27 over 64.
+
+21
+00:00:57,533 --> 00:00:58,616
+How good is it?
+
+22
+00:00:58,646 --> 00:01:02,475
+After n steps, the interval has been halved n times.
+
+23
+00:01:02,505 --> 00:01:06,631
+The midpoint is at most half of that away from the root.
+
+24
+00:01:06,661 --> 00:01:09,599
+For x₅, that is one over 64.
+
+25
+00:01:10,400 --> 00:01:11,178
+Now round.
+
+26
+00:01:11,208 --> 00:01:16,107
+One over 64 is 0.015625.
+
+27
+00:01:16,137 --> 00:01:19,905
+Round it up, to 0.0157.
+
+28
+00:01:19,935 --> 00:01:26,207
+Ordinary rounding would give 0.0156, which is too small.
+
+29
+00:01:26,237 --> 00:01:32,429
+And 27 over 64 is 0.421875.
+
+30
+00:01:32,900 --> 00:01:36,147
+Can we write 0.4219?
+
+31
+00:01:36,177 --> 00:01:41,218
+That moves the answer by 0.000025.
+
+32
+00:01:41,248 --> 00:01:48,161
+Compared with 0.0157, it is nothing, so four decimals are plenty.
+
+33
+00:01:48,191 --> 00:01:54,246
+Inside the table we kept exact fractions, so rounding never touched the steps.
+
+34
+00:01:55,667 --> 00:01:57,734
+Now turn the question around.
+
+35
+00:01:57,764 --> 00:02:00,049
+You want an error below epsilon.
+
+36
+00:02:00,079 --> 00:02:02,002
+How many steps do you need?
+
+37
+00:02:02,032 --> 00:02:05,546
+Start from the error formula, and solve it for n.
+
+38
+00:02:05,576 --> 00:02:10,175
+Two to the n plus one must be more than the length over epsilon.
+
+39
+00:02:10,205 --> 00:02:13,791
+So n is more than log base two of that, minus one.
+
+40
+00:02:14,800 --> 00:02:18,985
+Try it on our equation, with epsilon equal to one millionth.
+
+41
+00:02:19,015 --> 00:02:22,498
+Two to the n plus one must be more than a million.
+
+42
+00:02:22,528 --> 00:02:25,589
+The formula gives 18.93.
+
+43
+00:02:25,619 --> 00:02:29,593
+A number of steps is always rounded up, so n is 19.
+
+44
+00:02:29,623 --> 00:02:36,829
+Eighteen steps would leave an error of up to 1.91 millionths, almost twice what we allow.
+
+45
+00:02:38,333 --> 00:02:40,090
+Now a complete problem.
+
+46
+00:02:40,120 --> 00:02:48,480
+Solve x equals tan x, on the interval from 4 to 4.5, with an error below 0.01.
+
+47
+00:02:48,510 --> 00:02:53,918
+The length is one half, so two to the n must be more than 25.
+
+48
+00:02:53,948 --> 00:02:55,861
+That gives n equals 5.
+
+49
+00:02:56,567 --> 00:02:58,625
+Move everything to one side.
+
+50
+00:02:58,655 --> 00:03:03,250
+At 4 it is positive, and at 4.5 it is negative.
+
+51
+00:03:03,280 --> 00:03:06,383
+The first midpoint is 4.25.
+
+52
+00:03:06,413 --> 00:03:08,397
+Positive, so it replaces a.
+
+53
+00:03:08,427 --> 00:03:10,933
+And this happens again, and again.
+
+54
+00:03:10,963 --> 00:03:12,873
+The right end never moves.
+
+55
+00:03:12,903 --> 00:03:18,169
+After step 5, we have 4.4921875.
+
+56
+00:03:19,567 --> 00:03:21,733
+Careful with the last rounding.
+
+57
+00:03:21,763 --> 00:03:29,810
+The bound for x₅ is one over 128, which is 0.0078125.
+
+58
+00:03:29,840 --> 00:03:37,390
+If you write 4.49, you add an extra error of 0.0021875.
+
+59
+00:03:37,420 --> 00:03:40,649
+Together, that is exactly 0.01.
+
+60
+00:03:40,679 --> 00:03:41,570
+Not below it.
+
+61
+00:03:41,600 --> 00:03:43,129
+The promise is broken.
+
+62
+00:03:43,159 --> 00:03:48,230
+Write 4.4922 instead, and the extra error is tiny.
+
+63
+00:03:49,733 --> 00:03:50,368
+To recap.
+
+64
+00:03:50,398 --> 00:03:53,397
+After n steps, the error is at most this.
+
+65
+00:03:53,427 --> 00:03:58,569
+For an error below epsilon, find n from this formula, and round it up.
+
+66
+00:03:58,599 --> 00:04:02,781
+And remember that rounding the answer adds its own error.
+
+67
+00:04:03,733 --> 00:04:04,326
+Your turn.
+
+68
+00:04:04,356 --> 00:04:07,501
+How many steps do you need, and what is the answer?
