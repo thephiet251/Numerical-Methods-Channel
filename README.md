@@ -13,7 +13,7 @@ Source code for the YouTube channel **Numerical Methods, Step by Step**. Each vi
 | 1.2 | How good is an approximate root? | [watch](videos/1.2/1.2.mp4) | [bai1_2.py](chuong1/bai1_2.py) | [bai1_2.md](chuong1/bai1_2.md) |
 | 1.3 | Bisection: find the root, and how many steps you need | [watch](videos/1.3/1.3.mp4) | [bai1_3.py](chuong1/bai1_3.py) | [bai1_3.md](chuong1/bai1_3.md) |
 | 1.4 | Fixed-point iteration: which form x = g(x) works? | [watch](videos/1.4/1.4.mp4) | [bai1_4.py](chuong1/bai1_4.py) | [bai1_4.md](chuong1/bai1_4.md) |
-| 1.5 | Fixed-point iteration: error and number of steps | soon | [bai1_5.py](chuong1/bai1_5.py) | [bai1_5.md](chuong1/bai1_5.md) |
+| 1.5 | Fixed-point iteration: a priori and a posteriori error | soon | [bai1_5.py](chuong1/bai1_5.py) | [bai1_5.md](chuong1/bai1_5.md) |
 | 1.6 | Newton's method: which end do you start from? | soon | [bai1_6.py](chuong1/bai1_6.py) | [bai1_6.md](chuong1/bai1_6.md) |
 | 1.7 | Newton's method: square roots, and 1/7 without dividing | soon | [bai1_7.py](chuong1/bai1_7.py) | [bai1_7.md](chuong1/bai1_7.md) |
 | 1.8 | How deep does a floating ball sink? | soon | [bai1_8.py](chuong1/bai1_8.py) | [bai1_8.md](chuong1/bai1_8.md) |

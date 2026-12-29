@@ -2,19 +2,23 @@
 
 ## Title
 
-Fixed-point iteration: error and number of steps | Numerical Methods 1.5
+Fixed-point iteration: a priori and a posteriori error | Numerical Methods 1.5
 
 ## Description
 
-Two error formulas, two jobs. Before you start, predict the number of steps for x = 5/x² + 2 with error 10⁻⁴. While you compute, use the last change to stop much earlier. And learn which numbers to round up and which to round down.
+Two error estimates, two jobs. The a priori estimate predicts the number of steps for x = 5/x² + 2 with error 10⁻⁴, before you start. The a posteriori estimate uses the last change to stop much earlier. With key-by-key instructions for a pocket calculator: Ans, CALC and the stored variables A and B.
 
 0:00 The problem
-0:29 Two formulas
-0:42 Before: predict
-0:57 During: when to stop
-1:17 Compute
-1:48 Rounding: which way?
-2:05 Remember
+0:29 Two error estimates
+0:44 A priori: predict n
+0:59 Calculator: solve for n
+1:18 A posteriori: when to stop
+1:40 Calculator, way 1: Ans
+1:58 Calculator, way 2: CALC
+2:23 Press CALC, then = = =
+2:54 Compute
+3:27 Rounding: which way?
+3:43 Remember
 
 Practice: x = ln(x + 2) on [1, 2], x₀ = 1, error at most 10⁻³. When can you stop? Leave your answer in the comments!
 
