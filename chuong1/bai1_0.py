@@ -59,7 +59,7 @@ class Bai1_0(Bai):
                           [r"f \uparrow,\; m \downarrow", "0.02", "0.24", ("0.083333", CAM)]],
                          [4.6, 2.5, 2.5, 2.6], y=2.2, co=48, cao=0.85)
         self.dong = []
-        self.canh("Now compare three students. ^The first one rounds nothing, and gets 0.045047. ^The second rounds f and m to two decimals, like values. The result is 0.041667. ^But the true root is {e^1.4|e to the power 1.4}, and the true error is 0.0448. This bound is smaller than the true error, so it is false.",
+        self.canh("Now compare three students. ^The first one rounds nothing, and gets 0.045047. ^The second rounds f and m to two decimals, like values. The result is 0.041667. ^But the true root is e to the power 1.4, and the true error is 0.0448. This bound is smaller than the true error, so it is false.",
                   FadeIn(g[0]), FadeIn(g[1]), [FadeIn(g[2])], FadeIn(d1 := MathTex(r"\text{true error} = 4.1 - e^{1.4} = 0.0448 > 0.041667 \quad\times", font_size=48, color=DO).move_to([-6.1, -1.45, 0], aligned_edge=LEFT)), td="Three students, one formula", nghi=1)
         self.canh("The third student plays it safe: f up, and m down, still with two decimals. ^Now the bound is 0.083333. It is true, but it is almost twice as big.",
                   [FadeOut(d1), FadeIn(g[3])], FadeIn(d2 := MathTex(r"\frac{0.083333}{0.045047} \approx 1.85 \quad\text{(almost twice as big)}", font_size=48, color=CAM).move_to([-6.1, -1.65, 0], aligned_edge=LEFT)), nghi=1)
