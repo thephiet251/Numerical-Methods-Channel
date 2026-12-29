@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:01,393
+Look at the numbers.
+
+2
+00:00:01,423 --> 00:00:05,093
+The matrix is the same above and below the diagonal.
+
+3
+00:00:05,123 --> 00:00:10,786
+For such a matrix, one triangular factor is enough, and the work is cut in half.
+
+4
+00:00:11,233 --> 00:00:14,627
+We look for B, with zeros above the diagonal.
+
+5
+00:00:14,657 --> 00:00:17,062
+The second factor is B, flipped.
+
+6
+00:00:17,092 --> 00:00:20,334
+So every number that we find appears twice.
+
+7
+00:00:20,800 --> 00:00:24,322
+The first corner: its square is 4, so it is 2.
+
+8
+00:00:24,352 --> 00:00:26,830
+Then divide the first column by 2.
+
+9
+00:00:26,860 --> 00:00:28,919
+That gives 1, and −1.
+
+10
+00:00:29,367 --> 00:00:30,190
+Second row.
+
+11
+00:00:30,220 --> 00:00:34,304
+10 minus 1 squared is 9, and the root is 3.
+
+12
+00:00:34,334 --> 00:00:38,339
+Then 5 minus −1, divided by 3, is 2.
+
+13
+00:00:38,800 --> 00:00:39,744
+Last corner.
+
+14
+00:00:39,774 --> 00:00:42,342
+6 minus 1 minus 4 is 1.
+
+15
+00:00:42,372 --> 00:00:43,641
+The root is 1.
+
+16
+00:00:43,671 --> 00:00:45,021
+So B is complete.
+
+17
+00:00:46,333 --> 00:00:47,884
+Does B always exist?
+
+18
+00:00:47,914 --> 00:00:48,121
+No.
+
+19
+00:00:48,151 --> 00:00:49,859
+A must pass two tests.
+
+20
+00:00:49,889 --> 00:00:51,597
+First, A is symmetric.
+
+21
+00:00:51,627 --> 00:00:54,047
+Second, A is positive definite.
+
+22
+00:00:54,077 --> 00:00:58,946
+That means that every top left corner determinant is positive.
+
+23
+00:00:58,976 --> 00:01:02,660
+Here they are 4, 36, and 36.
+
+24
+00:01:02,690 --> 00:01:04,714
+All positive, so B exists.
+
+25
+00:01:06,033 --> 00:01:07,698
+Here is one that fails.
+
+26
+00:01:07,728 --> 00:01:13,886
+It is symmetric, but the second determinant is 1 minus 4, which is −3.
+
+27
+00:01:13,916 --> 00:01:17,276
+So the second root is the root of −3.
+
+28
+00:01:17,306 --> 00:01:18,675
+There is no real B.
+
+29
+00:01:20,000 --> 00:01:21,891
+Now, which root do we take?
+
+30
+00:01:21,921 --> 00:01:26,303
+The first square is 4, so the root can be 2 or −2.
+
+31
+00:01:26,333 --> 00:01:33,490
+If you take −2, the whole first column of B changes sign, and B times B transposed is still A.
+
+32
+00:01:33,520 --> 00:01:37,332
+So the habit is simple: always take the positive root.
+
+33
+00:01:37,362 --> 00:01:41,815
+Then there is exactly one B, and everyone gets the same answer.
+
+34
+00:01:43,233 --> 00:01:46,762
+The diagonal of B also gives the determinant of A.
+
+35
+00:01:46,792 --> 00:01:52,953
+The determinant of B is the product of its diagonal, and B transposed has the same one.
+
+36
+00:01:52,983 --> 00:01:56,440
+So the determinant of A is that product, squared.
+
+37
+00:01:56,470 --> 00:02:00,995
+2 times 3 times 1 is 6, and 6 squared is 36.
+
+38
+00:02:01,025 --> 00:02:03,344
+The same is true for each corner.
+
+39
+00:02:03,374 --> 00:02:10,318
+So divide each corner determinant by the one before, take the root, and you get the diagonal of B.
+
+40
+00:02:11,733 --> 00:02:13,937
+Now solve, first down with B.
+
+41
+00:02:13,967 --> 00:02:16,247
+2, then −1, then 1.
+
+42
+00:02:16,700 --> 00:02:18,620
+Then up, with B transposed.
+
+43
+00:02:18,650 --> 00:02:20,787
+1, then −1, then 2.
+
+44
+00:02:22,100 --> 00:02:22,737
+To recap.
+
+45
+00:02:22,767 --> 00:02:28,517
+On the diagonal: subtract the squares to the left, and take the positive root.
+
+46
+00:02:28,547 --> 00:02:31,555
+Below the diagonal: subtract, and divide.
+
+47
+00:02:31,585 --> 00:02:36,816
+B exists when A is symmetric, and all corner determinants are positive.
+
+48
+00:02:36,846 --> 00:02:41,633
+And the determinant of A is the product of the diagonal, squared.
+
+49
+00:02:42,600 --> 00:02:43,289
+Your turn.
+
+50
+00:02:43,319 --> 00:02:47,605
+Find B, and the determinant of A, and then solve the system.
