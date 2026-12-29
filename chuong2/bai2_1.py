@@ -37,6 +37,19 @@ class Bai2_1(Bai):
                   r"~2.9997\,x_2 = 1.9998", (r"x_2 \approx 0.6667", LUC), r"x_1 = 1 - 0.6667", (r"x_1 = 0.3333", LUC), nghi=0.9)
         self.canh("The same error in {x₂|x two} goes into {x₁|x one}, but multiplied by 1. ^So nothing grows.",
                   None, (r"\Delta x_1 = 1\times\Delta x_2 = 0.000033", LUC), nghi=0.8)
+        # Kết luận: vì sao không nên lấy pivot quá nhỏ
+        self.het_hinh()
+        self.bang_rong()
+        self.canh("So why should we avoid a tiny pivot? ^Call the pivot p. To find {x₁|x one}, we must divide by p. ^So the error in {x₂|x two} is divided by p as well. ^If p is tiny next to the other numbers, this factor is huge. ^And the elimination factor m is huge for the same reason.",
+                  None, r"x_1 = \frac{b_1 - a_{12}x_2}{p}", r"|\Delta x_1| = \left|\frac{a_{12}}{p}\right|\,|\Delta x_2|", (r"p \text{ tiny} \;\Rightarrow\; |a_{12}/p| \text{ huge}", DO), (r"\text{and } m = a_{21}/p \text{ is huge too}", CAM), td="Why not a tiny pivot?", nghi=0.8)
+        self.het_hinh()
+        t = self.bang_so([r"\text{pivot } p", "a_{12}/p", r"\Delta x_2", r"\Delta x_1", "x_1"],
+                         [["0.0003", (r"10\,000", DO), "0.000033", ("0.33", DO), ("0", DO)], ["1", ("1", LUC), "0.000033", ("0.000033", LUC), ("0.3333", LUC)]], (2.4, 2.4, 2.6, 2.6, 2.2), x=-6.1, y=1.9, co=52, cao=0.95)
+        for k, (doi, moc, ben) in enumerate(((2, 1, LEFT), (2, 1, RIGHT), (2, 1, LEFT), (1, 2, LEFT), (1, 2, LEFT))):
+            t[doi][k].align_to(t[moc][k], ben)
+        self.canh("Put the two people side by side. ^With the tiny pivot, the error grows ten thousand times, and the answer is lost. ^With pivot 1, the same error stays the same size. ^So a tiny pivot is not zero, and the method still runs. But dividing by it makes every small rounding error big. That is why we avoid it.",
+                  FadeIn(t[0]), FadeIn(t[1]), FadeIn(t[2]), FadeIn(chu("Dividing by a tiny pivot makes small errors big.", 40, CAM).move_to([0, -1.9, 0])), td="Tiny pivot or large pivot", nghi=1)
+        self.het_hinh()
         self.nho(["#Take the largest number in the column as pivot.", r"|m| \le 1 \Rightarrow \text{rounding errors do not grow}", "#Swapping equations never changes the solution."],
                  "To recap. ^In each column, choose the largest number, in size, as the pivot. ^Then every factor is at most one, so rounding errors do not grow. ^And swapping two equations is always allowed.")
         self.luyen([he(r"0.002x_1 &+ 4x_2 &= 4.002", r"x_1 &+ x_2 &= 2")], "Three significant digits: solve with and without swapping.", "Your turn. Keep three significant digits. Solve it with, and without, swapping.")

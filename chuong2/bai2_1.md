@@ -11,7 +11,9 @@ Solve one small system twice with four decimals. Divide by a tiny pivot and x₁
 0:00 The problem
 0:55 Rounding: where it grows
 1:16 Person 2: swap first
-1:52 Remember
+1:52 Why not a tiny pivot?
+2:14 Tiny pivot or large pivot
+2:37 Remember
 
 Practice: 0.002x₁ + 4x₂ = 4.002, x₁ + x₂ = 2, with three significant digits. Solve it with and without swapping. Leave your answer in the comments!
 
