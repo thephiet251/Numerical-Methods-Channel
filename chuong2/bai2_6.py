@@ -52,7 +52,7 @@ class Bai2_6(Bai):
         self.het_hinh()
         self.bang_rong(co=52)
         self.canh("How do we round k? Test it. ^Here is a system with solution 1, 1, 1. ^Change B by 0.06, with these signs. That is 1 percent of 6. ^Then X changes by exactly 2.5714 percent. The worst case really happens.",
-                  None, r"B = (5,\,6,\,5) \;\Rightarrow\; X = (1,\,1,\,1)", r"\Delta B = (-0.06,\;0.06,\;{-0.06}):\quad \frac{\|\Delta B\|_\infty}{\|B\|_\infty} = \frac{0.06}{6} = 1\%", r"\frac{\|\Delta X\|_\infty}{\|X\|_\infty} = 2.5714\ldots\%", td="Round k up", nghi=0.7)
+                  None, r"B = (5,\,6,\,5) \;\Rightarrow\; X = (1,\,1,\,1)", r"\Delta B = (-0.06,\;0.06,\;{-0.06}):\quad \|\Delta B\| / \|B\| = 0.06/6 = 1\%", r"\|\Delta X\| / \|X\| = 2.5714\ldots\%", td="Round k up", nghi=0.7)
         self.canh("^With k rounded to 2.57, the bound says 2.57 percent. The true error is bigger, so the bound is wrong. ^Rounded up to 2.58, it is safe. ^So k is like the norm of A: in a bound, always round it up.",
                   (r"k \approx 2.57:\quad 2.57\% \;<\; 2.5714\ldots\% \quad\text{wrong}", DO), (r"k \approx 2.58:\quad 2.58\% \;>\; 2.5714\ldots\% \quad\text{safe}", LUC), (r"\text{In a bound: round } k(A) \text{ up } \uparrow", CAM), nghi=1)
 
