@@ -79,7 +79,7 @@ class Bai2_5(Bai):
         self.canh("First the rows. ^Row 1: 0.2, plus the size of a, plus 0.1. ^Row 2 has no a: 0.8, already below 1. ^Row 3 is like row 1. ^So 0.3 plus the size of a must be below 1. The size of a is below 0.7.",
                   None, r"~\text{row 1: } 0.2 + |a| + 0.1 = 0.3 + |a|", r"\text{row 2: } 0.3 + 0.1 + 0.4 = 0.8 < 1", r"\text{row 3: } |a| + 0.2 + 0.1 = 0.3 + |a|", (r"0.3 + |a| < 1 \iff |a| < 0.7", CAM), td="1. Rows", nghi=0.8)
         self.canh("Now the columns. ^Column 1 gives 0.5 plus the size of a. ^Column 2, 0.3 plus the size of a. ^Column 3, 0.6. ^The first one is the strictest. So the size of a is below 0.5.",
-                  None, r"~\text{col 1: } 0.2 + 0.3 + |a| = 0.5 + |a|", r"\text{column 2: } |a| + 0.1 + 0.2 = 0.3 + |a|", r"\text{column 3: } 0.1 + 0.4 + 0.1 = 0.6 < 1", (r"0.5 + |a| < 1 \iff |a| < 0.5", CAM), td="2. Columns", nghi=0.9)
+                  None, r"~\text{col 1: } 0.2 + 0.3 + |a| = 0.5 + |a|", r"\text{col 2: } |a| + 0.1 + 0.2 = 0.3 + |a|", r"\text{col 3: } 0.1 + 0.4 + 0.1 = 0.6 < 1", (r"0.5 + |a| < 1 \iff |a| < 0.5", CAM), td="2. Columns", nghi=0.9)
         self.nho([r"\|A\|_\infty = \text{largest row sum},\quad \|A\|_1 = \text{largest column sum}", r"\|A\,\Delta X\| \le \|A\|\,\|\Delta X\|", r"\|T\| < 1 \;\Rightarrow\; \text{errors shrink}"],
                  "To recap. ^Infinity: rows. One: columns. ^A matrix makes an error at most as many times bigger as its norm. ^And with a norm below 1, errors shrink.")
         self.luyen([r"T = " + mt("0.3 a 0.2; 0.1 0.4 a; 0.2 -0.5 0.1")], "For which a is the ∞-norm below 1? And the 1-norm?", "Your turn. For which a is each norm below one?")
