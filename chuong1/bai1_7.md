@@ -2,27 +2,27 @@
 
 ## Title
 
-Newton's method: square roots, and 1/7 without dividing | Numerical Methods 1.7
+How deep does a floating ball sink? | Numerical Methods 1.7
 
 ## Description
 
-Newton's method turns √5 into a few averages, and 1/7 into multiplications only. See the correct digits double at each step, learn when a calculator can show you nothing more, and check what a rounded middle step does.
+A ball of radius 1 with 0.6 times the density of water floats. How deep does it sink? Build the equation, solve it with Newton's method, and then ask the honest question: how many digits of the answer make sense when the density is only known as 0.6?
 
 0:00 The problem
-0:33 Compute
-0:54 Rounding: the display stops
-1:11 Rounding a middle step
-1:33 1/7 without dividing
-2:08 Remember
+0:30 Choose the start
+0:49 Compute
+1:12 Rounding: how many digits make sense?
+1:50 Remember
+2:00 Your turn
 
-Practice: Compute √10 with Newton's method on [3, 4], up to x₃, and bound the error. Leave your answer in the comments!
+Practice: The same ball has density 0.25 times that of water: h³ − 3h² + 1 = 0 on [0.6, 0.7]. Compute x₂ from the right end, and choose a sensible number of digits. Leave your answer in the comments!
 
 #numericalmethods #math
 
 ## Tags
 
-numerical methods, numerical analysis, newton's method, square root, babylonian method, heron, reciprocal without division, quadratic convergence, worked example, math animation, manim
+numerical methods, numerical analysis, floating ball, archimedes, newton's method, application, significant digits, error propagation, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: x₀ = 4, m = 6. x₁ = 3.25, x₂ = 3.163462, x₃ = 3.162278, with |x₃² − 10|/6 ≤ 2.4 × 10⁻⁷.
+Practice answer: f' < 0 and f'' = 6h − 6 < 0 on [0.6, 0.7], and f(0.7) = −0.127 < 0, so x₀ = 0.7. x₁ = 0.653480, x₂ = 0.652705 (exact 0.652704). A density known to two digits gives h ≈ 0.65.

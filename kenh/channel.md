@@ -46,8 +46,7 @@ One playlist per chapter, in this order.
 5. Fixed-point iteration: which form x = g(x) works? | Numerical Methods 1.4
 6. Fixed-point iteration: a priori and a posteriori error | Numerical Methods 1.5
 7. Newton's method: which end do you start from? | Numerical Methods 1.6
-8. Newton's method: square roots, and 1/7 without dividing | Numerical Methods 1.7
-9. How deep does a floating ball sink? | Numerical Methods 1.8
+8. How deep does a floating ball sink? | Numerical Methods 1.7
 
 ### 2. Systems of Linear Equations
 
