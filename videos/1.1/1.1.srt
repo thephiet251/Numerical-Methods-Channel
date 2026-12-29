@@ -1,0 +1,139 @@
+1
+00:00:00,000 --> 00:00:06,071
+Every method in this chapter needs a starting interval, with exactly one root inside.
+
+2
+00:00:06,101 --> 00:00:09,229
+So the first job is to find those intervals.
+
+3
+00:00:09,700 --> 00:00:11,272
+Two facts do the job.
+
+4
+00:00:11,302 --> 00:00:17,679
+If f is continuous, and has opposite signs at a and b, there is a root between them.
+
+5
+00:00:17,709 --> 00:00:22,790
+If f only goes up, or only goes down, there cannot be a second one.
+
+6
+00:00:23,500 --> 00:00:25,318
+First, where does f turn?
+
+7
+00:00:25,348 --> 00:00:27,313
+Set the derivative to zero.
+
+8
+00:00:27,343 --> 00:00:32,116
+The turning points are at plus and minus 1.414.
+
+9
+00:00:32,146 --> 00:00:35,368
+So the graph has three pieces: up, down, up.
+
+10
+00:00:35,398 --> 00:00:36,846
+At most three roots.
+
+11
+00:00:37,300 --> 00:00:40,128
+Now a short table at the integers.
+
+12
+00:00:40,158 --> 00:00:41,808
+Watch only the sign.
+
+13
+00:00:41,838 --> 00:00:45,170
+Minus at −3, plus at −2.
+
+14
+00:00:45,200 --> 00:00:47,439
+Plus at 0, minus at 1.
+
+15
+00:00:47,469 --> 00:00:49,793
+Minus at 2, plus at 3.
+
+16
+00:00:50,267 --> 00:00:53,540
+Three sign changes, and at most three roots.
+
+17
+00:00:53,570 --> 00:00:56,167
+So each interval holds exactly one.
+
+18
+00:00:57,567 --> 00:00:59,969
+A second one, with an exponential.
+
+19
+00:00:59,999 --> 00:01:04,833
+The derivative is zero at one point only, near 2.85.
+
+20
+00:01:04,863 --> 00:01:08,481
+So the graph goes down, then up: at most two roots.
+
+21
+00:01:08,933 --> 00:01:13,726
+At −1, f is 2.5, and at 0, it is −2.
+
+22
+00:01:13,756 --> 00:01:17,494
+At 4 it is −7, and at 5 it is 4.
+
+23
+00:01:17,524 --> 00:01:20,509
+So the roots are in these two intervals.
+
+24
+00:01:21,933 --> 00:01:23,396
+What about rounding?
+
+25
+00:01:23,426 --> 00:01:27,949
+Here only the sign matters, so one decimal is usually enough.
+
+26
+00:01:27,979 --> 00:01:29,814
+But be careful near zero.
+
+27
+00:01:29,844 --> 00:01:37,054
+At 0.34, f of the first equation is about −0.0007.
+
+28
+00:01:37,084 --> 00:01:41,532
+Rounded to two decimals, that is zero, and the sign is lost.
+
+29
+00:01:41,562 --> 00:01:45,114
+When a value is close to zero, keep more digits.
+
+30
+00:01:46,533 --> 00:01:47,185
+To recap.
+
+31
+00:01:47,215 --> 00:01:48,623
+Find where f turns.
+
+32
+00:01:48,653 --> 00:01:51,954
+Then look for sign changes in a short table.
+
+33
+00:01:51,984 --> 00:01:55,890
+And when a value is close to zero, keep more digits.
+
+34
+00:01:56,867 --> 00:01:57,555
+Your turn.
+
+35
+00:01:57,585 --> 00:02:02,149
+Find all the intervals of length one that hold exactly one root.

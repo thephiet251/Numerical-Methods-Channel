@@ -9,7 +9,7 @@ Source code for the YouTube channel **Numerical Methods, Step by Step**. Each vi
 | Lesson | Topic | Video | Source | YouTube text |
 |---|---|---|---|---|
 | 1.0 | Rounding errors: which digits can you trust? | [watch](videos/1.0/1.0.mp4) | [bai1_0.py](chuong1/bai1_0.py) | [bai1_0.md](chuong1/bai1_0.md) |
-| 1.1 | Where are the roots? Isolating intervals | soon | [bai1_1.py](chuong1/bai1_1.py) | [bai1_1.md](chuong1/bai1_1.md) |
+| 1.1 | Where are the roots? Isolating intervals | [watch](videos/1.1/1.1.mp4) | [bai1_1.py](chuong1/bai1_1.py) | [bai1_1.md](chuong1/bai1_1.md) |
 | 1.2 | How good is an approximate root? | soon | [bai1_2.py](chuong1/bai1_2.py) | [bai1_2.md](chuong1/bai1_2.md) |
 | 1.3 | Bisection: halve the interval, five times | soon | [bai1_3.py](chuong1/bai1_3.py) | [bai1_3.md](chuong1/bai1_3.md) |
 | 1.4 | Bisection: how many steps do you need? | soon | [bai1_4.py](chuong1/bai1_4.py) | [bai1_4.md](chuong1/bai1_4.md) |
