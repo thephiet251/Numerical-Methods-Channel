@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:02,041
+A calculator shows ten digits.
+
+2
+00:00:02,071 --> 00:00:04,111
+But how many of them are true?
+
+3
+00:00:04,141 --> 00:00:09,357
+Let's find out, because every method in this course ends with that question.
+
+4
+00:00:09,833 --> 00:00:12,015
+First, how do we round a value?
+
+5
+00:00:12,045 --> 00:00:13,799
+Say we keep two decimals.
+
+6
+00:00:13,829 --> 00:00:15,796
+Look only at the next digit.
+
+7
+00:00:15,826 --> 00:00:18,008
+If it is 0 to 4, drop it.
+
+8
+00:00:18,038 --> 00:00:21,789
+If it is 5 to 9, the last digit goes up by one.
+
+9
+00:00:21,819 --> 00:00:27,211
+So a value moves to the nearest neighbour, sometimes down, and sometimes up.
+
+10
+00:00:28,533 --> 00:00:30,255
+How much does that cost?
+
+11
+00:00:30,285 --> 00:00:31,861
+Two thirds never ends.
+
+12
+00:00:31,891 --> 00:00:35,950
+Keep four decimals, and the last digit goes up to 7.
+
+13
+00:00:35,980 --> 00:00:39,819
+The absolute error is the distance to the true value.
+
+14
+00:00:39,849 --> 00:00:44,418
+Here it is about 3.3 × 10⁻⁵.
+
+15
+00:00:44,867 --> 00:00:51,024
+In general, rounding moves a number by at most half a unit of the last digit you keep.
+
+16
+00:00:51,054 --> 00:00:55,269
+With k decimals, that is ½ × 10⁻ᵏ.
+
+17
+00:00:55,299 --> 00:01:00,090
+And if the error is that small, we say that k decimals are correct.
+
+18
+00:01:01,400 --> 00:01:02,259
+Second rule.
+
+19
+00:01:02,289 --> 00:01:05,001
+An error is not rounded like a value.
+
+20
+00:01:05,031 --> 00:01:08,559
+Suppose an error is at most one over 64.
+
+21
+00:01:08,589 --> 00:01:12,857
+The calculator says 0.015625.
+
+22
+00:01:12,887 --> 00:01:21,009
+Rounding it like a value rounding gives 0.0156, but that is smaller than the true bound.
+
+23
+00:01:21,039 --> 00:01:22,936
+Your promise is now false.
+
+24
+00:01:22,966 --> 00:01:25,455
+So always round an error bound up.
+
+25
+00:01:26,767 --> 00:01:29,535
+Third rule: do not round in the middle.
+
+26
+00:01:29,565 --> 00:01:31,616
+Take one seventh, times 1000.
+
+27
+00:01:31,646 --> 00:01:37,715
+With two decimals, one seventh is 0.14, and you get 140.
+
+28
+00:01:37,745 --> 00:01:42,235
+The true answer is about 142.86.
+
+29
+00:01:42,265 --> 00:01:45,823
+The small error was multiplied by a thousand, too.
+
+30
+00:01:45,853 --> 00:01:51,419
+So keep the full value in the calculator's memory, and round once, at the end.
+
+31
+00:01:52,733 --> 00:01:55,479
+Here is where it hurts in this course.
+
+32
+00:01:55,509 --> 00:02:02,710
+Take the equation ln x equals 1.4, with the approximate root 4.1.
+
+33
+00:02:02,740 --> 00:02:08,116
+The error is at most the size of f, over m, where m is the smallest slope.
+
+34
+00:02:08,146 --> 00:02:11,110
+You will see why in lesson 1.2.
+
+35
+00:02:11,140 --> 00:02:19,583
+On the calculator, f is 0.010987, and m is 0.243902.
+
+36
+00:02:20,900 --> 00:02:22,772
+Now compare three students.
+
+37
+00:02:22,802 --> 00:02:28,479
+The first one rounds nothing, and gets 0.045047.
+
+38
+00:02:28,509 --> 00:02:32,354
+The second rounds f and m to two decimals, like values.
+
+39
+00:02:32,384 --> 00:02:36,089
+The result is 0.041667.
+
+40
+00:02:36,119 --> 00:02:43,557
+But the true root is e to the power 1.4, and the true error is 0.0448.
+
+41
+00:02:43,587 --> 00:02:47,643
+This bound is smaller than the true error, so it is false.
+
+42
+00:02:48,667 --> 00:02:54,201
+The third student plays it safe: f up, and m down, still with two decimals.
+
+43
+00:02:54,231 --> 00:02:58,875
+Now the bound is 0.083333.
+
+44
+00:02:58,905 --> 00:03:01,991
+It is true, but it is almost twice as big.
+
+45
+00:03:03,000 --> 00:03:04,492
+Why did it blow up?
+
+46
+00:03:04,522 --> 00:03:08,338
+Rounding f added only 0.009.
+
+47
+00:03:08,368 --> 00:03:15,389
+But then we divided by 0.24, and that multiplies the error by about four.
+
+48
+00:03:15,419 --> 00:03:23,642
+So 0.009 became 0.0375, almost as big as the whole bound.
+
+49
+00:03:25,167 --> 00:03:27,111
+So here is the right way.
+
+50
+00:03:27,141 --> 00:03:35,482
+Keep all the digits of f and m, divide, and round once, at the end, upward: 0.0451.
+
+51
+00:03:35,512 --> 00:03:41,563
+If you must write f and m down, keep many digits, and round f up, and m down.
+
+52
+00:03:43,067 --> 00:03:44,243
+Now our problem.
+
+53
+00:03:44,273 --> 00:03:54,044
+With five significant digits, the first root is 31.639, and the second is 31.623.
+
+54
+00:03:54,074 --> 00:03:58,869
+Subtract, and only two digits are left: 0.016.
+
+55
+00:03:58,899 --> 00:04:01,357
+The first three digits cancelled.
+
+56
+00:04:01,387 --> 00:04:04,071
+This is called loss of significance.
+
+57
+00:04:04,900 --> 00:04:06,413
+The cure is algebra.
+
+58
+00:04:06,443 --> 00:04:09,806
+Multiply and divide by the sum of the roots.
+
+59
+00:04:09,836 --> 00:04:11,349
+The top is just one.
+
+60
+00:04:11,379 --> 00:04:18,136
+Now we add instead of subtracting, and we get 0.015807.
+
+61
+00:04:18,166 --> 00:04:23,921
+The exact value begins with 0.0158074.
+
+62
+00:04:23,951 --> 00:04:25,926
+All five digits are right.
+
+63
+00:04:27,433 --> 00:04:28,210
+Four rules.
+
+64
+00:04:28,240 --> 00:04:32,099
+Rounding costs at most half a unit of the last digit.
+
+65
+00:04:32,129 --> 00:04:36,721
+A value goes to the nearest, but an error bound always goes up.
+
+66
+00:04:36,751 --> 00:04:39,876
+Round only at the end, never in the middle.
+
+67
+00:04:39,906 --> 00:04:43,030
+And avoid subtracting nearly equal numbers.
+
+68
+00:04:43,060 --> 00:04:45,451
+We will use them in every lesson.
+
+69
+00:04:46,400 --> 00:04:47,105
+Your turn.
+
+70
+00:04:47,135 --> 00:04:49,163
+Use five significant digits.
+
+71
+00:04:49,193 --> 00:04:53,133
+First subtract directly, then rewrite it, and compare.
