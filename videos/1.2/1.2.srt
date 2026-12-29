@@ -1,0 +1,227 @@
+1
+00:00:00,000 --> 00:00:04,279
+Someone tells you that the root is about 0.40.
+
+2
+00:00:04,309 --> 00:00:06,364
+You do not know the true root.
+
+3
+00:00:06,394 --> 00:00:08,866
+Can you still say how far off it is?
+
+4
+00:00:09,333 --> 00:00:10,787
+Zoom in on the root.
+
+5
+00:00:10,817 --> 00:00:15,830
+Our point is 0.40, here drawn a little further away.
+
+6
+00:00:15,860 --> 00:00:17,239
+Go up to the curve.
+
+7
+00:00:17,269 --> 00:00:18,500
+That height is f.
+
+8
+00:00:18,530 --> 00:00:23,469
+The height, divided by the slope, tells us the horizontal distance.
+
+9
+00:00:24,267 --> 00:00:30,589
+The slope changes along the curve, so take the smallest slope on the interval, and call it m.
+
+10
+00:00:30,619 --> 00:00:33,731
+The smallest slope gives the largest distance.
+
+11
+00:00:33,761 --> 00:00:34,961
+That is our bound.
+
+12
+00:00:34,991 --> 00:00:38,445
+It works for any approximate root, from any method.
+
+13
+00:00:39,867 --> 00:00:40,788
+Now use it.
+
+14
+00:00:40,818 --> 00:00:45,198
+The derivative is smallest at zero, so m is 12.
+
+15
+00:00:45,228 --> 00:00:50,299
+Put 0.40 into f: we get 0.12.
+
+16
+00:00:50,329 --> 00:00:50,905
+Divide.
+
+17
+00:00:50,935 --> 00:00:54,450
+The error is at most 0.01.
+
+18
+00:00:55,267 --> 00:01:00,694
+So the true root is between 0.39 and 0.41.
+
+19
+00:01:00,724 --> 00:01:05,562
+In fact it is 0.3916, so the promise holds.
+
+20
+00:01:06,867 --> 00:01:09,625
+A second one, where rounding matters.
+
+21
+00:01:09,655 --> 00:01:16,933
+The approximate root is −1.37, in the interval from −2 to −1.
+
+22
+00:01:16,963 --> 00:01:20,324
+The smallest slope is 13, at −1.
+
+23
+00:01:20,354 --> 00:01:24,092
+And f is 0.044147.
+
+24
+00:01:24,122 --> 00:01:29,215
+The calculator says 0.0033959.
+
+25
+00:01:30,033 --> 00:01:32,495
+Suppose you want three decimals.
+
+26
+00:01:32,525 --> 00:01:36,466
+Ordinary rounding gives 0.003.
+
+27
+00:01:36,496 --> 00:01:40,903
+But that is less than the bound, so it promises too much.
+
+28
+00:01:40,933 --> 00:01:43,706
+Round up: 0.004.
+
+29
+00:01:43,736 --> 00:01:48,222
+With four decimals, it is 0.0034.
+
+30
+00:01:49,533 --> 00:01:53,902
+Keep f and m in the calculator's memory whenever you can.
+
+31
+00:01:53,932 --> 00:01:56,912
+But sometimes you must write them down.
+
+32
+00:01:56,942 --> 00:02:02,391
+Take x minus cosine x, with the approximate root 0.74.
+
+33
+00:02:02,421 --> 00:02:05,091
+Now f never ends, and m never ends.
+
+34
+00:02:05,121 --> 00:02:08,255
+On paper, you have to cut them somewhere.
+
+35
+00:02:09,067 --> 00:02:09,743
+Which way?
+
+36
+00:02:09,773 --> 00:02:12,075
+The bound must never get smaller.
+
+37
+00:02:12,105 --> 00:02:15,821
+So the top, f, goes up, and the bottom, m, goes down.
+
+38
+00:02:17,133 --> 00:02:18,717
+Look at the numbers.
+
+39
+00:02:18,747 --> 00:02:22,913
+Round both like ordinary values, with four decimals.
+
+40
+00:02:22,943 --> 00:02:27,593
+The bound is 0.0009123.
+
+41
+00:02:27,623 --> 00:02:33,000
+But the true error is 0.0009149.
+
+42
+00:02:33,030 --> 00:02:34,533
+The bound is false.
+
+43
+00:02:35,433 --> 00:02:37,113
+Now f up, and m down.
+
+44
+00:02:37,143 --> 00:02:41,182
+The bound is 0.00098.
+
+45
+00:02:41,212 --> 00:02:43,706
+It is true, but a little loose.
+
+46
+00:02:43,736 --> 00:02:50,217
+Keep six decimals instead, and the bound is 0.00094.
+
+47
+00:02:50,247 --> 00:02:54,369
+That is exactly what the calculator's memory gives.
+
+48
+00:02:55,867 --> 00:02:57,514
+Here is the conclusion.
+
+49
+00:02:57,544 --> 00:03:04,005
+If you are forced to round, the size of f must be rounded up, and m must be rounded down.
+
+50
+00:03:04,035 --> 00:03:08,600
+Only then is the absolute error bound guaranteed to be correct.
+
+51
+00:03:08,630 --> 00:03:12,903
+And keep a few extra digits, so that the bound stays tight.
+
+52
+00:03:14,633 --> 00:03:15,252
+To recap.
+
+53
+00:03:15,282 --> 00:03:17,485
+Height over the smallest slope.
+
+54
+00:03:17,515 --> 00:03:22,312
+If you are forced to round, the size of f goes up, and m goes down.
+
+55
+00:03:22,342 --> 00:03:23,969
+And round the bound up.
+
+56
+00:03:24,933 --> 00:03:25,628
+Your turn.
+
+57
+00:03:25,658 --> 00:03:30,557
+Bound the error of 0.68, and round it the right way.
