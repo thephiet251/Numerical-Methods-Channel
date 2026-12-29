@@ -8,7 +8,7 @@ from chung.do_thi import DoThi
 THONG_TIN = dict(
     ma="2.5", ten="Vector and matrix norms: rows or columns?",
     bia=("Matrix norms", "made easy", "rows or columns?", r"\|A\|_1,\ \|A\|_\infty"),
-    mo_ta="How big is a vector? How big is a matrix? Compute the 1-norm and the ∞-norm with simple sums, see what a matrix does to a vector and to its rounding error, and find the parameter that makes ‖T‖ < 1.",
+    mo_ta="How big is a vector? How big is a matrix? Compute the 1-norm and the ∞-norm with simple sums, see what a matrix does to a vector and to its rounding error, learn why ‖A‖ is rounded up in a bound, and find the parameter that makes ‖T‖ < 1.",
     luyen="T = [0.3 a 0.2; 0.1 0.4 a; 0.2 −0.5 0.1]. For which a is ‖T‖∞ < 1? And ‖T‖₁ < 1?",
     dap_an="Row sums: 0.5 + |a|, 0.5 + |a|, 0.8, so ‖T‖∞ < 1 when |a| < 0.5. Column sums: 0.6, 0.9 + |a|, 0.3 + |a|, so ‖T‖₁ < 1 when |a| < 0.1.",
     the="matrix norm, vector norm, infinity norm, one norm, row sum, column sum")
@@ -60,6 +60,16 @@ class Bai2_5(Bai):
         self.canh("Then A works on this error as well. ^It can grow, but at most 7 times. That is 0.0035. ^The true error here is 0.0016, safely inside.",
                   None, (r"\|A\,\Delta X\|_\infty \le 7\times 0.0005 = 0.0035", DO), (r"\text{true error} \approx 0.0016", LUC), nghi=0.9)
 
+        # Chuẩn của A phải làm tròn lên
+        C = np.array([[1, 1 / 3], [1 / 3, 1]]); e = np.abs(C @ [.0005, .0005]).max()
+        assert abs(np.linalg.norm(C, np.inf) - 4 / 3) < 1e-12 and .000665 == round(1.33 * .0005, 9) < e < round(1.34 * .0005, 9) == .00067 and .000666 < e < .000667
+        self.het_hinh()
+        self.bang_rong(co=52)
+        self.canh("What if the norm itself has to be rounded? ^Here the norm is four thirds, 1.3333 and so on. ^The error of X can be 0.0005 in both entries. Then the error of A X is 0.000667.",
+                  None, r"A = \begin{bmatrix}1 & \frac13\\[6pt] \frac13 & 1\end{bmatrix},\qquad \|A\|_\infty = \tfrac43 = 1.3333\ldots", r"\Delta X = (0.0005,\ 0.0005) \;\Rightarrow\; \|A\,\Delta X\|_\infty = 0.000666\ldots", td="Round the norm of A up", nghi=0.7)
+        self.canh("^Round the norm to 1.33, as usual, and the bound is 0.000665. That is too small. The true error is bigger than the bound. ^Round it up to 1.34, and the bound is 0.00067. Now it is safe. ^So in an error bound, always round the norm of A up.",
+                  (r"1.33 \times 0.0005 = 0.000665 \;<\; 0.000666\ldots \quad\text{wrong}", DO), (r"1.34 \times 0.0005 = 0.000670 \;>\; 0.000666\ldots \quad\text{safe}", LUC), (r"\text{In a bound: round } \|A\| \text{ up } \uparrow", CAM), nghi=1)
+
         # Vì sao muốn chuẩn nhỏ hơn 1
         self.het_hinh()
         self.bang_rong(co=54)
@@ -80,6 +90,6 @@ class Bai2_5(Bai):
                   None, r"~\text{row 1: } 0.2 + |a| + 0.1 = 0.3 + |a|", r"\text{row 2: } 0.3 + 0.1 + 0.4 = 0.8 < 1", r"\text{row 3: } |a| + 0.2 + 0.1 = 0.3 + |a|", (r"0.3 + |a| < 1 \iff |a| < 0.7", CAM), td="1. Rows", nghi=0.8)
         self.canh("Now the columns. ^Column 1 gives 0.5 plus the size of a. ^Column 2, 0.3 plus the size of a. ^Column 3, 0.6. ^The first one is the strictest. So the size of a is below 0.5.",
                   None, r"~\text{col 1: } 0.2 + 0.3 + |a| = 0.5 + |a|", r"\text{col 2: } |a| + 0.1 + 0.2 = 0.3 + |a|", r"\text{col 3: } 0.1 + 0.4 + 0.1 = 0.6 < 1", (r"0.5 + |a| < 1 \iff |a| < 0.5", CAM), td="2. Columns", nghi=0.9)
-        self.nho([r"\|A\|_\infty = \text{largest row sum},\quad \|A\|_1 = \text{largest column sum}", r"\|A\,\Delta X\| \le \|A\|\,\|\Delta X\|", r"\|T\| < 1 \;\Rightarrow\; \text{errors shrink}"],
-                 "To recap. ^Infinity: rows. One: columns. ^A matrix makes an error at most as many times bigger as its norm. ^And with a norm below 1, errors shrink.")
+        self.nho([r"\|A\|_\infty = \text{largest row sum},\quad \|A\|_1 = \text{largest column sum}", r"\|A\,\Delta X\| \le \|A\|\,\|\Delta X\| \quad (\text{round } \|A\| \text{ up})", r"\|T\| < 1 \;\Rightarrow\; \text{errors shrink}"],
+                 "To recap. ^Infinity: rows. One: columns. ^A matrix makes an error at most as many times bigger as its norm, and in this bound the norm is rounded up. ^And with a norm below 1, errors shrink.")
         self.luyen([r"T = " + mt("0.3 a 0.2; 0.1 0.4 a; 0.2 -0.5 0.1")], "For which a is the ∞-norm below 1? And the 1-norm?", "Your turn. For which a is each norm below one?")
