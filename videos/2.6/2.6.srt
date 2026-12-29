@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:03,398
+Only one digit is different, in the third decimal.
+
+2
+00:00:03,428 --> 00:00:06,071
+How different can the two solutions be?
+
+3
+00:00:06,533 --> 00:00:09,640
+The first system has the solution 1, 1.
+
+4
+00:00:09,670 --> 00:00:11,828
+You can check it in your head.
+
+5
+00:00:11,858 --> 00:00:14,891
+The second one has the solution 0, 2.
+
+6
+00:00:14,921 --> 00:00:22,695
+We changed the right side by 0.05 percent, and the solution changed by 100 percent.
+
+7
+00:00:24,000 --> 00:00:28,734
+Here is the reason, drawn with a larger angle so that we can see it.
+
+8
+00:00:28,764 --> 00:00:30,416
+Each equation is a line.
+
+9
+00:00:30,446 --> 00:00:32,798
+The two lines are almost parallel.
+
+10
+00:00:32,828 --> 00:00:37,773
+Move one of them just a little, and the crossing point slides far away.
+
+11
+00:00:38,600 --> 00:00:44,326
+In such a system, small changes in the data become big changes in the solution.
+
+12
+00:00:44,356 --> 00:00:46,293
+We call it ill-conditioned.
+
+13
+00:00:47,500 --> 00:00:53,357
+One number measures this: the norm of A, times the norm of its inverse.
+
+14
+00:00:53,387 --> 00:00:58,912
+The relative error of X is at most k times the relative error of B.
+
+15
+00:00:58,942 --> 00:01:06,705
+For our matrix, the norm of A is 2.001, and the norm of the inverse is 2001.
+
+16
+00:01:06,735 --> 00:01:08,944
+So k is a little over 4004.
+
+17
+00:01:08,974 --> 00:01:10,105
+That is a lot.
+
+18
+00:01:11,033 --> 00:01:13,549
+A good matrix has k close to one.
+
+19
+00:01:13,579 --> 00:01:16,943
+For this one, k is only 18 over 7.
+
+20
+00:01:16,973 --> 00:01:20,646
+That is 2.5714 and so on.
+
+21
+00:01:21,967 --> 00:01:23,335
+How do we round k?
+
+22
+00:01:23,365 --> 00:01:23,956
+Test it.
+
+23
+00:01:23,986 --> 00:01:27,451
+Here is a system with solution 1, 1, 1.
+
+24
+00:01:27,481 --> 00:01:31,334
+Change B by 0.06, with these signs.
+
+25
+00:01:31,364 --> 00:01:33,431
+That is 1 percent of 6.
+
+26
+00:01:33,461 --> 00:01:38,401
+Then X changes by exactly 2.5714 percent.
+
+27
+00:01:38,431 --> 00:01:40,731
+The worst case really happens.
+
+28
+00:01:41,433 --> 00:01:47,675
+With k rounded to 2.57, the bound says 2.57 percent.
+
+29
+00:01:47,705 --> 00:01:51,259
+The true error is bigger, so the bound is wrong.
+
+30
+00:01:51,289 --> 00:01:54,769
+Rounded up to 2.58, it is safe.
+
+31
+00:01:54,799 --> 00:01:59,174
+So k is like the norm of A: in a bound, always round it up.
+
+32
+00:02:00,700 --> 00:02:01,638
+Now rounding.
+
+33
+00:02:01,668 --> 00:02:08,863
+Every number in your calculator is already rounded, so there is always a small error in the data.
+
+34
+00:02:08,893 --> 00:02:10,502
+Here is a useful rule.
+
+35
+00:02:10,532 --> 00:02:14,673
+If k is about ten to the power p, you can lose p digits.
+
+36
+00:02:14,703 --> 00:02:18,099
+With k about 4000, that is almost four digits.
+
+37
+00:02:18,129 --> 00:02:22,195
+If you work with five digits, only one or two are left.
+
+38
+00:02:23,100 --> 00:02:24,652
+And looks can deceive.
+
+39
+00:02:24,682 --> 00:02:27,385
+This matrix has small, simple entries.
+
+40
+00:02:27,415 --> 00:02:31,269
+But its condition number is 748.
+
+41
+00:02:31,299 --> 00:02:37,022
+Write one third as 0.333, and the solution already moves.
+
+42
+00:02:38,333 --> 00:02:38,944
+To recap.
+
+43
+00:02:38,974 --> 00:02:43,853
+The condition number is the norm of A, times the norm of the inverse.
+
+44
+00:02:43,883 --> 00:02:48,620
+It multiplies the relative error, and in this bound we round it up.
+
+45
+00:02:48,650 --> 00:02:51,893
+And it tells you how many digits you can lose.
+
+46
+00:02:52,867 --> 00:02:53,636
+Your turn.
+
+47
+00:02:53,666 --> 00:02:57,231
+Compute k, and bound the relative error of X.
