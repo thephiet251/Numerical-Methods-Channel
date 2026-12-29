@@ -6,15 +6,16 @@ Jacobi iteration, with the error after each step | Numerical Methods 2.7
 
 ## Description
 
-Solve a 3×3 system without elimination: solve each equation for its own unknown and repeat. Check diagonal dominance, use the calculator, stop when the error is below 10⁻³, and avoid breaking that promise when you round the answer.
+Solve a 3×3 system without elimination: solve each equation for its own unknown and repeat. Check diagonal dominance, use a pocket calculator with CALC, stop when the a posteriori estimate is below 10⁻³, and avoid breaking that promise when you round the answer.
 
 0:00 The problem
 0:10 Check the diagonal
 0:25 Solve for the diagonal
-0:48 On a calculator
-1:00 Iterate
-1:21 Rounding the answer
-1:49 Remember
+0:58 Calculator: type one line
+1:23 Press CALC, then = = =
+1:49 Iterate
+2:11 Rounding the answer
+2:39 Remember
 
 Practice: 8x₁ + x₂ − x₃ = 8, x₁ − 7x₂ + 2x₃ = −4, 2x₁ + x₂ + 9x₃ = 12. From X⁽⁰⁾ = 0, compute X⁽³⁾ and bound its error. Leave your answer in the comments!
 
