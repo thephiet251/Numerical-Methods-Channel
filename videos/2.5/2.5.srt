@@ -1,0 +1,303 @@
+1
+00:00:00,000 --> 00:00:06,900
+To say that an error is small, we need one number that measures a whole vector, or a whole matrix.
+
+2
+00:00:06,930 --> 00:00:08,951
+That number is called a norm.
+
+3
+00:00:09,400 --> 00:00:12,435
+For a vector, there are two easy norms.
+
+4
+00:00:12,465 --> 00:00:16,206
+The one norm adds the sizes of all entries: 6.
+
+5
+00:00:16,236 --> 00:00:20,293
+The infinity norm takes only the largest one: 3.
+
+6
+00:00:21,267 --> 00:00:23,856
+For a matrix, add the sizes, too.
+
+7
+00:00:23,886 --> 00:00:26,633
+Along the rows: 6, 5 and 9.
+
+8
+00:00:26,663 --> 00:00:30,363
+The largest row sum is the infinity norm: 9.
+
+9
+00:00:30,393 --> 00:00:33,458
+Down the columns: 7, 7 and 6.
+
+10
+00:00:33,488 --> 00:00:37,109
+The largest column sum is the one norm: 7.
+
+11
+00:00:37,567 --> 00:00:39,664
+A small trick to remember it.
+
+12
+00:00:39,694 --> 00:00:42,453
+The 1 stands upright, like a column.
+
+13
+00:00:42,483 --> 00:00:45,387
+The infinity sign lies flat, like a row.
+
+14
+00:00:46,700 --> 00:00:47,965
+What does it mean?
+
+15
+00:00:47,995 --> 00:00:50,628
+Take all vectors of size at most 1.
+
+16
+00:00:50,658 --> 00:00:53,578
+In the infinity norm, they fill a square.
+
+17
+00:00:53,608 --> 00:00:56,816
+The matrix stretches it into this thin shape.
+
+18
+00:00:56,846 --> 00:01:00,054
+The largest coordinate that appears is 7.
+
+19
+00:01:00,084 --> 00:01:01,853
+That is exactly the norm.
+
+20
+00:01:01,883 --> 00:01:04,227
+So a norm is the largest stretch.
+
+21
+00:01:05,533 --> 00:01:08,422
+So think of the matrix A as a machine.
+
+22
+00:01:08,452 --> 00:01:11,110
+X goes in, and A times X comes out.
+
+23
+00:01:11,140 --> 00:01:12,339
+Put in 1, 1.
+
+24
+00:01:12,369 --> 00:01:14,105
+Out comes 3, 7.
+
+25
+00:01:14,135 --> 00:01:16,563
+The size went from 1 to 7.
+
+26
+00:01:16,593 --> 00:01:18,252
+Put in 1, −1.
+
+27
+00:01:18,282 --> 00:01:19,711
+The size stays 1.
+
+28
+00:01:19,741 --> 00:01:26,623
+So the norm of A is the worst case: the output is at most 7 times as big as the input.
+
+29
+00:01:27,933 --> 00:01:29,451
+Now round the input.
+
+30
+00:01:29,481 --> 00:01:32,624
+Say that X is two thirds and one seventh.
+
+31
+00:01:32,654 --> 00:01:35,333
+Round each entry to three decimals.
+
+32
+00:01:35,363 --> 00:01:42,299
+Each entry moves by at most half a unit in the last place, 0.0005.
+
+33
+00:01:42,329 --> 00:01:51,199
+The infinity norm takes the largest move, so the whole vector also moves by at most 0.0005.
+
+34
+00:01:51,900 --> 00:01:54,686
+Then A works on this error as well.
+
+35
+00:01:54,716 --> 00:01:57,662
+It can grow, but at most 7 times.
+
+36
+00:01:57,692 --> 00:02:00,880
+That is 0.0035.
+
+37
+00:02:00,910 --> 00:02:06,270
+The true error here is 0.0016, safely inside.
+
+38
+00:02:07,700 --> 00:02:10,939
+What if the norm itself has to be rounded?
+
+39
+00:02:10,969 --> 00:02:16,698
+Here the norm is four thirds, 1.3333 and so on.
+
+40
+00:02:16,728 --> 00:02:22,067
+The error of X can be 0.0005 in both entries.
+
+41
+00:02:22,097 --> 00:02:27,126
+Then the error of A X is 0.000667.
+
+42
+00:02:27,833 --> 00:02:35,835
+Round the norm to 1.33, as usual, and the bound is 0.000665.
+
+43
+00:02:35,865 --> 00:02:37,186
+That is too small.
+
+44
+00:02:37,216 --> 00:02:40,189
+The true error is bigger than the bound.
+
+45
+00:02:40,219 --> 00:02:46,945
+Round it up to 1.34, and the bound is 0.00067.
+
+46
+00:02:46,975 --> 00:02:48,071
+Now it is safe.
+
+47
+00:02:48,101 --> 00:02:51,974
+So in an error bound, always round the norm of A up.
+
+48
+00:02:53,500 --> 00:02:56,279
+A norm of 7 can make errors bigger.
+
+49
+00:02:56,309 --> 00:02:58,585
+When is an error sure to shrink?
+
+50
+00:02:58,615 --> 00:03:00,529
+When the norm is below 1.
+
+51
+00:03:00,559 --> 00:03:08,021
+For example, with norm 0.8, each multiplication leaves at most 80 percent of the error.
+
+52
+00:03:08,051 --> 00:03:11,263
+After ten times, only 11 percent is left.
+
+53
+00:03:11,293 --> 00:03:15,081
+The iterations in the next lessons need exactly this.
+
+54
+00:03:16,400 --> 00:03:18,162
+So here is the question.
+
+55
+00:03:18,192 --> 00:03:22,567
+This matrix T has an unknown number a in it, in two places.
+
+56
+00:03:22,597 --> 00:03:26,973
+Find all values of a that make the norm of T less than 1.
+
+57
+00:03:27,003 --> 00:03:31,602
+We do it twice: with the infinity norm, and with the one norm.
+
+58
+00:03:32,400 --> 00:03:33,606
+First the rows.
+
+59
+00:03:33,636 --> 00:03:38,964
+Row 1: 0.2, plus the size of a, plus 0.1.
+
+60
+00:03:38,994 --> 00:03:43,415
+Row 2 has no a: 0.8, already below 1.
+
+61
+00:03:43,445 --> 00:03:45,558
+Row 3 is like row 1.
+
+62
+00:03:45,588 --> 00:03:50,257
+So 0.3 plus the size of a must be below 1.
+
+63
+00:03:50,287 --> 00:03:53,554
+The size of a is below 0.7.
+
+64
+00:03:54,367 --> 00:03:55,691
+Now the columns.
+
+65
+00:03:55,721 --> 00:04:00,093
+Column 1 gives 0.5 plus the size of a.
+
+66
+00:04:00,123 --> 00:04:04,156
+Column 2, 0.3 plus the size of a.
+
+67
+00:04:04,186 --> 00:04:06,611
+Column 3, 0.6.
+
+68
+00:04:06,641 --> 00:04:09,235
+The first one is the strictest.
+
+69
+00:04:09,265 --> 00:04:12,790
+So the size of a is below 0.5.
+
+70
+00:04:14,200 --> 00:04:14,859
+To recap.
+
+71
+00:04:14,889 --> 00:04:16,008
+Infinity: rows.
+
+72
+00:04:16,038 --> 00:04:17,003
+One: columns.
+
+73
+00:04:17,033 --> 00:04:25,196
+A matrix makes an error at most as many times bigger as its norm, and in this bound the norm is rounded up.
+
+74
+00:04:25,226 --> 00:04:28,335
+And with a norm below 1, errors shrink.
+
+75
+00:04:29,300 --> 00:04:30,024
+Your turn.
+
+76
+00:04:30,054 --> 00:04:32,662
+For which a is each norm below one?

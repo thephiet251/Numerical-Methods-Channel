@@ -25,7 +25,7 @@ Source code for the YouTube channel **Numerical Methods, Step by Step**. Each vi
 | 2.2 | LU factorization (Doolittle), step by step | [watch](videos/2.2/2.2.mp4) | [bai2_2.py](chuong2/bai2_2.py) | [bai2_2.md](chuong2/bai2_2.md) |
 | 2.3 | LU: one factorization, many right-hand sides | [watch](videos/2.3/2.3.mp4) | [bai2_3.py](chuong2/bai2_3.py) | [bai2_3.md](chuong2/bai2_3.md) |
 | 2.4 | Cholesky factorization of a 3×3 matrix | [watch](videos/2.4/2.4.mp4) | [bai2_4.py](chuong2/bai2_4.py) | [bai2_4.md](chuong2/bai2_4.md) |
-| 2.5 | Vector and matrix norms: rows or columns? | soon | [bai2_5.py](chuong2/bai2_5.py) | [bai2_5.md](chuong2/bai2_5.md) |
+| 2.5 | Vector and matrix norms: rows or columns? | [watch](videos/2.5/2.5.mp4) | [bai2_5.py](chuong2/bai2_5.py) | [bai2_5.md](chuong2/bai2_5.md) |
 | 2.6 | Condition number: a 0.05% change, a 100% error | soon | [bai2_6.py](chuong2/bai2_6.py) | [bai2_6.md](chuong2/bai2_6.md) |
 | 2.7 | Jacobi iteration, with the error after each step | soon | [bai2_7.py](chuong2/bai2_7.py) | [bai2_7.md](chuong2/bai2_7.md) |
 | 2.8 | Jacobi diverges? Swap the equations | soon | [bai2_8.py](chuong2/bai2_8.py) | [bai2_8.md](chuong2/bai2_8.md) |
