@@ -15,7 +15,7 @@ Source code for the YouTube channel **Numerical Methods, Step by Step**. Each vi
 | 1.4 | Fixed-point iteration: which form x = g(x) works? | [watch](videos/1.4/1.4.mp4) | [bai1_4.py](chuong1/bai1_4.py) | [bai1_4.md](chuong1/bai1_4.md) |
 | 1.5 | Fixed-point iteration: a priori and a posteriori error | [watch](videos/1.5/1.5.mp4) | [bai1_5.py](chuong1/bai1_5.py) | [bai1_5.md](chuong1/bai1_5.md) |
 | 1.6 | Newton's method: which end do you start from? | [watch](videos/1.6/1.6.mp4) | [bai1_6.py](chuong1/bai1_6.py) | [bai1_6.md](chuong1/bai1_6.md) |
-| 1.7 | How deep does a floating ball sink? | soon | [bai1_7.py](chuong1/bai1_7.py) | [bai1_7.md](chuong1/bai1_7.md) |
+| 1.7 | How deep does a floating ball sink? | [watch](videos/1.7/1.7.mp4) | [bai1_7.py](chuong1/bai1_7.py) | [bai1_7.md](chuong1/bai1_7.md) |
 
 ### Chapter 2: Linear systems
 

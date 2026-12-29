@@ -1,0 +1,135 @@
+1
+00:00:00,000 --> 00:00:01,557
+Drop a ball in water.
+
+2
+00:00:01,587 --> 00:00:04,278
+It floats, partly under the surface.
+
+3
+00:00:04,308 --> 00:00:05,941
+How deep does it sink?
+
+4
+00:00:05,971 --> 00:00:08,738
+The answer hides in a cubic equation.
+
+5
+00:00:09,200 --> 00:00:11,812
+Here is the ball, and h is the depth.
+
+6
+00:00:11,842 --> 00:00:16,382
+By Archimedes, the water pushed away weighs as much as the ball.
+
+7
+00:00:16,412 --> 00:00:19,809
+The part under water is a cap, with this volume.
+
+8
+00:00:19,839 --> 00:00:22,951
+It must be 0.6 of the whole ball.
+
+9
+00:00:23,667 --> 00:00:27,538
+Cancel pi over 3, and move everything to one side.
+
+10
+00:00:27,568 --> 00:00:29,055
+This is our equation.
+
+11
+00:00:30,367 --> 00:00:36,015
+Look for the root near one, since the ball is a bit more than half under water.
+
+12
+00:00:36,045 --> 00:00:41,046
+At 1.1, f is positive, and at 1.2, it is negative.
+
+13
+00:00:41,076 --> 00:00:43,274
+Here f goes down, and bends up.
+
+14
+00:00:43,304 --> 00:00:47,586
+So f and f double prime have the same sign at 1.1.
+
+15
+00:00:47,616 --> 00:00:48,449
+Start there.
+
+16
+00:00:49,167 --> 00:00:51,139
+Newton's formula simplifies.
+
+17
+00:00:51,169 --> 00:01:03,508
+One step gives 1.134007, the next, 1.134138, and the third is 1.1341378.
+
+18
+00:01:03,538 --> 00:01:11,302
+The smallest slope is 2.88, so the error is below 2.6 × 10⁻⁹.
+
+19
+00:01:12,600 --> 00:01:14,259
+Eight correct decimals.
+
+20
+00:01:14,289 --> 00:01:16,169
+But do they mean anything?
+
+21
+00:01:16,199 --> 00:01:19,106
+The density was given as 0.6.
+
+22
+00:01:19,136 --> 00:01:29,829
+If that is a rounded number, say between 0.595 and 0.605, then the depth can be anything from this to this.
+
+23
+00:01:30,533 --> 00:01:35,066
+The data allow an error of about 0.007.
+
+24
+00:01:35,096 --> 00:01:41,757
+So the honest answer is about 1.13, and even its last digit is uncertain.
+
+25
+00:01:41,787 --> 00:01:43,506
+The method was perfect.
+
+26
+00:01:43,536 --> 00:01:44,875
+The data were not.
+
+27
+00:01:44,905 --> 00:01:48,829
+Never report more digits than your data can support.
+
+28
+00:01:50,333 --> 00:01:50,938
+To recap.
+
+29
+00:01:50,968 --> 00:01:53,338
+Turn the physics into an equation.
+
+30
+00:01:53,368 --> 00:01:55,455
+Start Newton at the right end.
+
+31
+00:01:55,485 --> 00:01:59,477
+And do not report more digits than your data can support.
+
+32
+00:02:00,433 --> 00:02:01,162
+Your turn.
+
+33
+00:02:01,192 --> 00:02:05,332
+This is the same ball with density 0.25.
+
+34
+00:02:05,362 --> 00:02:09,427
+Compute x₂, and choose a sensible number of digits.
