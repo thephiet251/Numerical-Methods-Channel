@@ -22,7 +22,7 @@ Source code for the YouTube channel **Numerical Methods, Step by Step**. Each vi
 | Lesson | Topic | Video | Source | YouTube text |
 |---|---|---|---|---|
 | 2.1 | Why pivoting matters: a tiny pivot ruins the answer | [watch](videos/2.1/2.1.mp4) | [bai2_1.py](chuong2/bai2_1.py) | [bai2_1.md](chuong2/bai2_1.md) |
-| 2.2 | LU factorization (Doolittle), step by step | soon | [bai2_2.py](chuong2/bai2_2.py) | [bai2_2.md](chuong2/bai2_2.md) |
+| 2.2 | LU factorization (Doolittle), step by step | [watch](videos/2.2/2.2.mp4) | [bai2_2.py](chuong2/bai2_2.py) | [bai2_2.md](chuong2/bai2_2.md) |
 | 2.3 | LU: one factorization, many right-hand sides | soon | [bai2_3.py](chuong2/bai2_3.py) | [bai2_3.md](chuong2/bai2_3.md) |
 | 2.4 | Cholesky factorization of a 3×3 matrix | soon | [bai2_4.py](chuong2/bai2_4.py) | [bai2_4.md](chuong2/bai2_4.md) |
 | 2.5 | Positive definite? Find the parameter | soon | [bai2_5.py](chuong2/bai2_5.py) | [bai2_5.md](chuong2/bai2_5.md) |
