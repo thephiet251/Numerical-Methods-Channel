@@ -6,15 +6,16 @@ LU: one factorization, many right-hand sides | Numerical Methods 2.3
 
 ## Description
 
-Factor a matrix once and solve two systems with it. Count the work you save, find the parameter for which Doolittle fails, and see why a pivot close to zero is just as dangerous as a zero pivot.
+Factor a matrix once and solve two systems with it. Count the work you save, find the parameter for which Doolittle fails, and see where to go next: LU with pivoting.
 
 0:00 The problem
 0:10 Factor once
 0:22 First system
 0:41 The work
 0:58 When does it fail?
-1:08 Rounding: almost zero is also bad
-1:31 Remember
+1:08 When plain LU cannot be used
+1:21 Note: this course skips that case
+1:38 Remember
 
 Practice: A = [1 2 1; 2 m 3; 1 3 4]. For which m does A = LU exist? Factor A for m = 5. Leave your answer in the comments!
 
