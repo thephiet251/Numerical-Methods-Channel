@@ -57,7 +57,7 @@ class Bai2_7(Bai):
             for h in t[1:3]:
                 h[c].align_to(t[3][c], LEFT)
         self.canh("Press CALC, ^and enter zero for A, B and C. If it asks for X or Y, just press equals. ^Now press equals, and read the values one by one: 0.6, ^2, ^and −1. ^Two more presses update A and B. So one step is five presses. ^Next: 1, 1.963636, −0.92. ^And so on.",
-                  FadeIn(k1[0][:6]), FadeIn(k1[0][6:]), [FadeIn(t[0]), FadeIn(t[1][0]), FadeIn(t[1][1])], FadeIn(t[1][2]), FadeIn(t[1][3]), FadeIn(MathTex(r"\text{one step: } 5 \times \boxed{=}", font_size=50, color=CAM).move_to([-6.1, -3.0, 0], aligned_edge=LEFT)), FadeIn(t[2]), [FadeIn(t[3]), FadeIn(t[4])], td="Press CALC, then = = =", nghi=0.9)
+                  FadeIn(k1[0][:8]), FadeIn(k1[0][8:]), [FadeIn(t[0]), FadeIn(t[1][0]), FadeIn(t[1][1])], FadeIn(t[1][2]), FadeIn(t[1][3]), FadeIn(MathTex(r"\text{one step: } 5 \times \boxed{=}", font_size=50, color=CAM).move_to([-6.1, -3.0, 0], aligned_edge=LEFT)), FadeIn(t[2]), [FadeIn(t[3]), FadeIn(t[4])], td="Press CALC, then = = =", nghi=0.9)
 
         self.het_hinh()
         rows = [["0", "0", "0", "0", ""]] + [[str(m), *(f"{v:.6f}" for v in X[m]), (f"{np.ceil(S(m) * 1e6) / 1e6:.6f}", LUC if m == 6 else (DO if m == 5 else MUC))] for m in range(1, 7)]
