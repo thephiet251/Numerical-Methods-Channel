@@ -1,6 +1,6 @@
 # Numerical Methods, Step by Step
 
-Source code for the YouTube channel **Numerical Methods, Step by Step**. Each video works through one problem and shows what every step does. Finished videos are stored under [Releases](../../releases).
+Source code for the YouTube channel **Numerical Methods, Step by Step**. Each video works through one problem and shows what every step does.
 
 ## Lessons
 
