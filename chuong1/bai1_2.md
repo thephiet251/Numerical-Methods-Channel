@@ -13,7 +13,8 @@ You have an approximate root. How far is it from the true one? One formula answe
 1:06 Which way do we round?
 1:49 When you must round f and m
 2:17 Same formula, four ways
-2:55 The rule
+2:55 Conclusion
+3:14 Remember
 
 Practice: x³ + x − 1 = 0 has a root in [0.5, 1]. Bound the error of x* = 0.68. Leave your answer in the comments!
 

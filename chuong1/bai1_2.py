@@ -77,8 +77,9 @@ class Bai1_2(Bai):
         self.canh("Now f up, and m down. ^The bound is 0.00098. It is true, but a little loose. ^Keep six decimals instead, ^and the bound is 0.00094. ^That is exactly what the calculator's memory gives.",
                   [FadeOut(c1), FadeIn(g[2])], FadeIn(c2), [FadeOut(c2), FadeIn(g[3])], FadeIn(c3), FadeIn(g[4]), nghi=1)
         self.het_hinh()
-        self.canh("So if you must round in the middle: ^f up, ^m down, ^and keep a few more digits than the answer needs.",
-                  "#If you must round in the middle:", (r"|f(x^*)| \uparrow \qquad\text{(top: up)}", LUC), (r"m \downarrow \qquad\text{(bottom: down)}", CAM), (r"\text{and keep 2 or 3 extra digits}", XANH), td="The rule", nghi=0.9)
-        self.nho([r"|x^* - \bar x| \le \frac{|f(x^*)|}{m}", r"\text{must round? } |f(x^*)| \uparrow,\;\; m \downarrow \text{, extra digits}", "#Round the final bound up."],
-                 "To recap. ^Height over the smallest slope. ^If you must round in the middle, f goes up, m goes down, and you keep extra digits. ^And round the bound up.")
+        self.bang_rong(co=60, buff=0.42)
+        self.canh("Here is the conclusion. ^If you are forced to round, ^the size of f must be rounded up, ^and m must be rounded down. ^Only then is the absolute error bound guaranteed to be correct. ^And keep a few extra digits, so that the bound stays tight.",
+                  "#If you are forced to round:", (r"|f(x^*)| \text{ must be rounded UP } \uparrow", LUC), (r"m \text{ must be rounded DOWN } \downarrow", CAM), (r"\Rightarrow\; |x^* - \bar x| \le \frac{|f(x^*)|\uparrow}{m\downarrow} \;\text{ is guaranteed}", XANH), "#Extra digits keep the bound tight.", td="Conclusion", nghi=1.2)
+        self.nho([r"|x^* - \bar x| \le \frac{|f(x^*)|}{m}", r"\text{forced to round: } |f(x^*)| \text{ up},\;\; m \text{ down}", "#Round the final bound up."],
+                 "To recap. ^Height over the smallest slope. ^If you are forced to round, the size of f goes up, and m goes down. ^And round the bound up.")
         self.luyen([r"x^3 + x - 1 = 0 \text{ on } [0.5,1]", r"x^* = 0.68"], "Bound the error of x*. Which way do you round?", "Your turn. Bound the error of 0.68, and round it the right way.")
