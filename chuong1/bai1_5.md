@@ -2,28 +2,28 @@
 
 ## Title
 
-Fixed-point iteration: which form x = g(x) works? | Numerical Methods 1.5
+Fixed-point iteration: error and number of steps | Numerical Methods 1.5
 
 ## Description
 
-Write 5x³ − 20x + 3 = 0 as x = g(x) in three ways. Only one of them works. Test the derivative, draw the cobweb, compute the steps on a calculator, and see why a small rounding error in the middle does not spoil the answer.
+Two error formulas, two jobs. Before you start, predict the number of steps for x = 5/x² + 2 with error 10⁻⁴. While you compute, use the last change to stop much earlier. And learn which numbers to round up and which to round down.
 
 0:00 The problem
-0:11 Three forms
-0:32 The cobweb
-0:46 The test
-1:14 Compute with Ans
-1:34 Rounding in the middle
-2:01 Remember
+0:29 Two formulas
+0:42 Before: predict
+0:57 During: when to stop
+1:17 Compute
+1:48 Rounding: which way?
+2:05 Remember
 
-Practice: x³ − x − 1 = 0 on [1, 2]. Which form works: x = x³ − 1 or x = ∛(x + 1)? From x₀ = 1.5, compute x₄. Leave your answer in the comments!
+Practice: x = ln(x + 2) on [1, 2], x₀ = 1, error at most 10⁻³. When can you stop? Leave your answer in the comments!
 
 #numericalmethods #math
 
 ## Tags
 
-numerical methods, numerical analysis, fixed point iteration, contraction, cobweb diagram, convergence, nonlinear equations, worked example, math animation, manim
+numerical methods, numerical analysis, fixed point iteration, a priori error, a posteriori error, stopping criterion, contraction factor, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: For x³ − 1 the derivative 3x² is at least 3, so it fails. For ∛(x + 1), |g'| ≤ 1/(3∛4) ≤ 0.211. x₁ = 1.357209, x₂ = 1.330861, x₃ = 1.325884, x₄ = 1.324939.
+Practice answer: |g'| = 1/(x + 2) ≤ 1/3 = q, so stop when the change is at most 2 × 10⁻³. x₁ = 1.098612, x₂ = 1.130954, x₃ = 1.141338, x₄ = 1.144649, x₅ = 1.145702: the last change is 0.0011, so stop at x₅ ≈ 1.146.

@@ -11,13 +11,12 @@ Source code for the YouTube channel **Numerical Methods, Step by Step**. Each vi
 | 1.0 | Rounding errors: which digits can you trust? | [watch](videos/1.0/1.0.mp4) | [bai1_0.py](chuong1/bai1_0.py) | [bai1_0.md](chuong1/bai1_0.md) |
 | 1.1 | Where are the roots? Isolating intervals | [watch](videos/1.1/1.1.mp4) | [bai1_1.py](chuong1/bai1_1.py) | [bai1_1.md](chuong1/bai1_1.md) |
 | 1.2 | How good is an approximate root? | [watch](videos/1.2/1.2.mp4) | [bai1_2.py](chuong1/bai1_2.py) | [bai1_2.md](chuong1/bai1_2.md) |
-| 1.3 | Bisection: halve the interval, five times | soon | [bai1_3.py](chuong1/bai1_3.py) | [bai1_3.md](chuong1/bai1_3.md) |
-| 1.4 | Bisection: how many steps do you need? | soon | [bai1_4.py](chuong1/bai1_4.py) | [bai1_4.md](chuong1/bai1_4.md) |
-| 1.5 | Fixed-point iteration: which form x = g(x) works? | soon | [bai1_5.py](chuong1/bai1_5.py) | [bai1_5.md](chuong1/bai1_5.md) |
-| 1.6 | Fixed-point iteration: error and number of steps | soon | [bai1_6.py](chuong1/bai1_6.py) | [bai1_6.md](chuong1/bai1_6.md) |
-| 1.7 | Newton's method: which end do you start from? | soon | [bai1_7.py](chuong1/bai1_7.py) | [bai1_7.md](chuong1/bai1_7.md) |
-| 1.8 | Newton's method: square roots, and 1/7 without dividing | soon | [bai1_8.py](chuong1/bai1_8.py) | [bai1_8.md](chuong1/bai1_8.md) |
-| 1.9 | How deep does a floating ball sink? | soon | [bai1_9.py](chuong1/bai1_9.py) | [bai1_9.md](chuong1/bai1_9.md) |
+| 1.3 | Bisection: find the root, and how many steps you need | soon | [bai1_3.py](chuong1/bai1_3.py) | [bai1_3.md](chuong1/bai1_3.md) |
+| 1.4 | Fixed-point iteration: which form x = g(x) works? | soon | [bai1_4.py](chuong1/bai1_4.py) | [bai1_4.md](chuong1/bai1_4.md) |
+| 1.5 | Fixed-point iteration: error and number of steps | soon | [bai1_5.py](chuong1/bai1_5.py) | [bai1_5.md](chuong1/bai1_5.md) |
+| 1.6 | Newton's method: which end do you start from? | soon | [bai1_6.py](chuong1/bai1_6.py) | [bai1_6.md](chuong1/bai1_6.md) |
+| 1.7 | Newton's method: square roots, and 1/7 without dividing | soon | [bai1_7.py](chuong1/bai1_7.py) | [bai1_7.md](chuong1/bai1_7.md) |
+| 1.8 | How deep does a floating ball sink? | soon | [bai1_8.py](chuong1/bai1_8.py) | [bai1_8.md](chuong1/bai1_8.md) |
 
 ### Chapter 2: Linear systems
 

@@ -2,31 +2,27 @@
 
 ## Title
 
-Newton's method: which end do you start from? | Numerical Methods 1.7
+Newton's method: square roots, and 1/7 without dividing | Numerical Methods 1.7
 
 ## Description
 
-Solve x³ − 2x − 5 = 0 with Newton's method. See where the formula comes from, pick the starting point with the Fourier condition, get x₄ in a few key presses, and bound the error. Then see what happens when you start from the wrong end.
+Newton's method turns √5 into a few averages, and 1/7 into multiplications only. See the correct digits double at each step, learn when a calculator can show you nothing more, and check what a rounded middle step does.
 
 0:00 The problem
-0:36 The formula
-0:49 Which end?
-1:17 Compute
-1:32 The fast way: let Ans repeat
-1:55 Bound the error
-2:17 Why it is fast
-2:33 Rounding
-2:59 The wrong end
-3:38 Remember
+0:33 Compute
+0:54 Rounding: the display stops
+1:11 Rounding a middle step
+1:33 1/7 without dividing
+2:08 Remember
 
-Practice: x³ + x − 1 = 0 on [0, 1]. Choose x₀, compute x₃, and bound its error. Leave your answer in the comments!
+Practice: Compute √10 with Newton's method on [3, 4], up to x₃, and bound the error. Leave your answer in the comments!
 
 #numericalmethods #math
 
 ## Tags
 
-numerical methods, numerical analysis, newton's method, newton raphson, root finding, fourier condition, error bound, nonlinear equations, worked example, math animation, manim
+numerical methods, numerical analysis, newton's method, square root, babylonian method, heron, reciprocal without division, quadratic convergence, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: f'' = 6x ≥ 0 and f(1) = 1 > 0, so x₀ = 1. Then x₁ = 0.75, x₂ = 0.686047, x₃ = 0.682340. With m = f'(0) = 1, the error is at most 2.9 × 10⁻⁵.
+Practice answer: x₀ = 4, m = 6. x₁ = 3.25, x₂ = 3.163462, x₃ = 3.162278, with |x₃² − 10|/6 ≤ 2.4 × 10⁻⁷.

@@ -2,28 +2,31 @@
 
 ## Title
 
-Fixed-point iteration: error and number of steps | Numerical Methods 1.6
+Newton's method: which end do you start from? | Numerical Methods 1.6
 
 ## Description
 
-Two error formulas, two jobs. Before you start, predict the number of steps for x = 5/x² + 2 with error 10⁻⁴. While you compute, use the last change to stop much earlier. And learn which numbers to round up and which to round down.
+Solve x³ − 2x − 5 = 0 with Newton's method. See where the formula comes from, pick the starting point with the Fourier condition, get x₄ in a few key presses, and bound the error. Then see what happens when you start from the wrong end.
 
 0:00 The problem
-0:29 Two formulas
-0:42 Before: predict
-0:57 During: when to stop
+0:36 The formula
+0:49 Which end?
 1:17 Compute
-1:48 Rounding: which way?
-2:05 Remember
+1:32 The fast way: let Ans repeat
+1:55 Bound the error
+2:17 Why it is fast
+2:33 Rounding
+2:59 The wrong end
+3:38 Remember
 
-Practice: x = ln(x + 2) on [1, 2], x₀ = 1, error at most 10⁻³. When can you stop? Leave your answer in the comments!
+Practice: x³ + x − 1 = 0 on [0, 1]. Choose x₀, compute x₃, and bound its error. Leave your answer in the comments!
 
 #numericalmethods #math
 
 ## Tags
 
-numerical methods, numerical analysis, fixed point iteration, a priori error, a posteriori error, stopping criterion, contraction factor, worked example, math animation, manim
+numerical methods, numerical analysis, newton's method, newton raphson, root finding, fourier condition, error bound, nonlinear equations, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
-Practice answer: |g'| = 1/(x + 2) ≤ 1/3 = q, so stop when the change is at most 2 × 10⁻³. x₁ = 1.098612, x₂ = 1.130954, x₃ = 1.141338, x₄ = 1.144649, x₅ = 1.145702: the last change is 0.0011, so stop at x₅ ≈ 1.146.
+Practice answer: f'' = 6x ≥ 0 and f(1) = 1 > 0, so x₀ = 1. Then x₁ = 0.75, x₂ = 0.686047, x₃ = 0.682340. With m = f'(0) = 1, the error is at most 2.9 × 10⁻⁵.

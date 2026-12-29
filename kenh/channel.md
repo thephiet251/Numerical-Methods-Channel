@@ -42,13 +42,12 @@ One playlist per chapter, in this order.
 1. Rounding errors: which digits can you trust? | Numerical Methods 1.0
 2. Where are the roots? Isolating intervals | Numerical Methods 1.1
 3. How good is an approximate root? | Numerical Methods 1.2
-4. Bisection: halve the interval, five times | Numerical Methods 1.3
-5. Bisection: how many steps do you need? | Numerical Methods 1.4
-6. Fixed-point iteration: which form x = g(x) works? | Numerical Methods 1.5
-7. Fixed-point iteration: error and number of steps | Numerical Methods 1.6
-8. Newton's method: which end do you start from? | Numerical Methods 1.7
-9. Newton's method: square roots, and 1/7 without dividing | Numerical Methods 1.8
-10. How deep does a floating ball sink? | Numerical Methods 1.9
+4. Bisection: find the root, and how many steps you need | Numerical Methods 1.3
+5. Fixed-point iteration: which form x = g(x) works? | Numerical Methods 1.4
+6. Fixed-point iteration: error and number of steps | Numerical Methods 1.5
+7. Newton's method: which end do you start from? | Numerical Methods 1.6
+8. Newton's method: square roots, and 1/7 without dividing | Numerical Methods 1.7
+9. How deep does a floating ball sink? | Numerical Methods 1.8
 
 ### 2. Systems of Linear Equations
 
