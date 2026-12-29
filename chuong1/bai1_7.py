@@ -79,6 +79,10 @@ class Bai1_7(Bai):
         self.canh("Look at the same bound after every step. ^{0.35|Zero point three five}. ^{0.038|Zero point zero three eight}. ^Under a thousandth. ^Then under a millionth. Near the root, each step roughly doubles the number of correct digits.",
                   r"~x_1:\quad 0.35", r"x_2:\quad 0.038", r"x_3:\quad 0.00066", (r"x_4:\quad 0.00000022", LUC), td="Why it is fast", nghi=1)
 
+        # Làm tròn
+        self.canh("A word about rounding. ^Never retype a rounded step. Let {Ans|answer} carry all the digits. ^Round m down, and the bound up. The calculator says 2.15, and we wrote 2.2. ^And in the answer, write only digits you can defend. ^2.09455 adds a rounding error of about two millionths, so all five decimals are correct.",
+                  r"~\text{steps: keep all digits (Ans)}", [(r"m \downarrow \qquad 2.15\times 10^{-7} \to 2.2\times 10^{-7} \uparrow", CAM)], (r"\bar x \approx 2.09455", LUC), r"\Delta \le 0.0000017 + 0.0000003 < 0.000005", td="Rounding", nghi=1)
+
         # Đầu sai
         self.het_hinh()
         self.bang(-6.3, 5.9, 2.45, 46, 0.3)

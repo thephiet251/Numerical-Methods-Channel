@@ -43,3 +43,26 @@ class DoThi:
 
     def nhan(self, tex, x, y, huong=DOWN, mau=MUC, co=36, buff=0.14):
         return MathTex(tex, font_size=co, color=mau).set_background_stroke(color=GIAY, width=7).next_to(self.p(x, y), huong, buff)
+
+    def doan(self, a, b, mau=CAM, day=4):
+        return Line(self.p(*a), self.p(*b), color=mau, stroke_width=day)
+
+    def mang_nhen(self, g, x0, n, mau=CAM, day=4):
+        """Đường mạng nhện của phép lặp x = g(x), bắt đầu từ trục hoành."""
+        v, y = VGroup(), 0
+        for _ in range(n):
+            v.add(self.doan((x0, y), (x0, g(x0)), mau, day), self.doan((x0, g(x0)), (g(x0), g(x0)), mau, day))
+            x0 = y = g(x0)
+        return v
+
+    def to(self, f, a, b, mau=XANH, dam=0.22, n=60):
+        """Miền dưới đồ thị f trên [a, b]."""
+        t = np.linspace(a, b, n)
+        return Polygon(self.p(a, 0), *[self.p(s, f(s)) for s in t], self.p(b, 0), stroke_width=0, fill_color=mau, fill_opacity=dam).set_z_index(-3)
+
+    def gap_khuc(self, cac_diem, mau=DO, day=5, cham=True):
+        """Đường gấp khúc nối các điểm (x, y), có chấm ở từng điểm."""
+        g = VGroup(VMobject().set_points_as_corners([self.p(*q) for q in cac_diem]).set_stroke(mau, day))
+        if cham:
+            g.add(*[self.diem(*q, mau, 0.07) for q in cac_diem])
+        return g

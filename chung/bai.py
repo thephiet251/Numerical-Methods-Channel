@@ -15,12 +15,13 @@ Mỗi bước hình là một trong các kiểu:
 import re
 
 from chung.khung import *
+from chung.loi_doc import noi as _noi
 
 _DOAN = re.compile(r"\{([^{}|]*)\|([^{}]*)\}")
 
 
 def _doc(s):
-    return _DOAN.sub(r"\2", s)
+    return _noi(_DOAN.sub(r"\2", s))
 
 
 def _hien(s):
@@ -42,6 +43,9 @@ def cot(*v):
 class Bai(BaiGiai):
     """Lớp cha của các bài từ chương 1 đến chương 6."""
 
+    chup = None
+    doc = staticmethod(doc)
+
     def setup(self):
         super().setup()
         self.moc, self.dong, self._mo, self.td = [], [], None, None
@@ -51,9 +55,9 @@ class Bai(BaiGiai):
     def bang(self, x=-6.3, rong=6.3, y=2.45, co=50, buff=0.3):
         self._b = (x, rong, y, co, buff)
 
-    def bang_rong(self, y=2.2):
+    def bang_rong(self, y=2.2, co=60, buff=0.36):
         """Bảng chữ to, dùng cả chiều ngang khi cảnh không có hình."""
-        self.bang(-6.3, 12.4, y, 66, 0.42)
+        self.bang(-6.3, 12.4, y, co, buff)
 
     def _dong(self, s):
         mau = MUC
@@ -103,14 +107,17 @@ class Bai(BaiGiai):
         noi = _doc(loi)
         doan = noi.split("^")
         sach = "".join(doan)
-        wav, giay = doc(re.sub(r"\s+", " ", sach).strip())
+        wav, giay = self.doc(re.sub(r"\s+", " ", sach).strip())
         dau, tong, vt, moc = self.time, max(len(sach), 1), 0, []
         for d in doan[:-1]:
             vt += len(d)
             moc.append(dau + giay * vt / tong)
+        if len(buoc) == len(moc) + 1:  # bước đầu chạy ngay khi câu bắt đầu
+            moc.insert(0, dau)
         if len(moc) != len(buoc):
             raise ValueError(f"{len(moc)} mốc nhưng {len(buoc)} bước: {loi[:60]}")
-        self.add_sound(wav)
+        if wav:
+            self.add_sound(wav)
         self._phu_de(loi.replace("^", ""), dau, giay)
         vao = []
         if self._mo is not None:
@@ -132,6 +139,9 @@ class Bai(BaiGiai):
         if du < -0.8:
             print(f"!! {type(self).__name__}: hình dài hơn lời {-du:.1f}s: {loi[:50]}")
         self.wait(max(du, 0.07))
+        if getattr(self, "chup", None) is not None:  # bản nháp: chụp khung cuối cảnh
+            self.renderer.update_frame(self, ignore_skipping=True)
+            self.chup.append(self.renderer.camera.get_image().convert("RGB"))
 
     def _phu_de(self, loi, dau, giay):
         """Chia phụ đề theo câu, thời gian tỉ lệ với độ dài lời đọc."""
@@ -141,6 +151,35 @@ class Bai(BaiGiai):
             t = giay * n / sum(dai)
             self.__dict__.setdefault("phu_de", []).append((dau, dau + t - 0.03, re.sub(r"\s+", " ", _hien(c)), None))
             dau += t
+
+    # ----- Bảng số -----
+    def bang_so(self, dau, hang, cot, x=-6.2, y=2.35, co=42, cao=0.62):
+        """Bảng có dòng đầu và các hàng; trả về danh sách nhóm [đầu, hàng 1, ...] để hiện dần.
+
+        Ô là LaTeX, hoặc (LaTeX, màu); `cot` là bề rộng từng cột.
+        """
+        moc = x + np.cumsum([0, *cot])
+        nhom = []
+        for i, h in enumerate([dau, *hang]):
+            g = VGroup()
+            for j, o in enumerate(h):
+                o, mau = o if isinstance(o, tuple) else (o, NHAT if i == 0 else MUC)
+                if o == "":
+                    continue
+                m = MathTex(o, font_size=co, color=mau)
+                if m.width > cot[j] * 0.9:
+                    m.scale(cot[j] * 0.9 / m.width)
+                if m.height > cao * 0.92:
+                    m.scale(cao * 0.92 / m.height)
+                g.add(m.move_to([(moc[j] + moc[j + 1]) / 2, y - i * cao, 0]))
+            if i == 0:
+                g.add(Line([moc[0], y - cao / 2, 0], [moc[-1], y - cao / 2, 0], color=NHAT, stroke_width=2.5))
+            nhom.append(g)
+        if y - len(hang) * cao < -3.75:
+            print(f"!! {type(self).__name__}: bảng số tràn đáy")
+        if moc[-1] > 7:
+            print(f"!! {type(self).__name__}: bảng số tràn phải")
+        return nhom
 
     # ----- Mở bài, ghi nhớ, tự luyện -----
     def mo(self, ten, de, loi, co=72):
@@ -317,3 +356,11 @@ def tam_che(x=0.35):
     for j in range(-9, 10):
         g.add(Line([-7.2, j * O, 0], [x, j * O, 0]).set_stroke(KE, 1.2))
     return g.set_z_index(-3)
+
+
+def he(*hang):
+    """Hệ phương trình canh cột: he("10x_1 & -x_2 & =6", ...)."""
+    n = max(h.count("&") for h in hang) + 1
+    hang = [re.sub(r"&\s*([-+=])\s*", r"& {}\1{} ", h) for h in hang]
+    hang = [re.sub(r"\{\}=\{\} (.+)$", r"{}={}{\1}", h) for h in hang]
+    return r"\left\{\begin{array}{%s}%s\end{array}\right." % ("r@{\\,}" * (n - 1) + "l", r"\\".join(hang))

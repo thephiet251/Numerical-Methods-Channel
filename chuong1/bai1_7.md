@@ -15,8 +15,9 @@ Solve x³ − 2x − 5 = 0 with Newton's method. See where the formula comes fro
 1:32 The fast way: let Ans repeat
 1:55 Bound the error
 2:17 Why it is fast
-2:33 The wrong end
-3:12 Remember
+2:33 Rounding
+2:59 The wrong end
+3:38 Remember
 
 Practice: x³ + x − 1 = 0 on [0, 1]. Choose x₀, compute x₃, and bound its error. Leave your answer in the comments!
 
