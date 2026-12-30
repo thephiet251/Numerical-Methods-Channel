@@ -6,15 +6,18 @@ Jacobi iteration, with the error after each step | Numerical Methods 2.7
 
 ## Description
 
-Solve a 3×3 system without elimination: solve each equation for its own unknown and repeat. Check diagonal dominance, use a pocket calculator with CALC, and stop when the a posteriori estimate is below 10⁻³.
+Solve a 3×3 system without elimination: solve each equation for its own unknown and repeat. Find q with the ∞-norm and the 1-norm, predict the number of steps with the a priori estimate, use a pocket calculator with CALC, and stop with the a posteriori estimate.
 
 0:00 The problem
 0:10 Check the diagonal
 0:25 Solve for the diagonal
-0:58 Calculator: type one line
-1:23 Press CALC, then = = =
-1:49 Iterate
-2:14 Remember
+0:49 Two norms of T
+1:17 Two error estimates
+1:39 A priori: how many steps?
+2:03 Calculator: type one line
+2:27 Press CALC, then = = =
+2:54 A posteriori: when to stop
+3:30 Remember
 
 Practice: 8x₁ + x₂ − x₃ = 8, x₁ − 7x₂ + 2x₃ = −4, 2x₁ + x₂ + 9x₃ = 12. From X⁽⁰⁾ = 0, compute X⁽³⁾ and bound its error. Leave your answer in the comments!
 
@@ -22,7 +25,7 @@ Practice: 8x₁ + x₂ − x₃ = 8, x₁ − 7x₂ + 2x₃ = −4, 2x₁ + x₂
 
 ## Tags
 
-numerical methods, numerical analysis, jacobi method, iterative methods, diagonal dominance, a posteriori error, linear systems, worked example, math animation, manim
+numerical methods, numerical analysis, jacobi method, infinity norm, one norm, a priori error, iterative methods, diagonal dominance, a posteriori error, linear systems, worked example, math animation, manim
 
 ## Pinned comment (post after a few days)
 
