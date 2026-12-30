@@ -8,7 +8,7 @@ from chung.do_thi import DoThi
 THONG_TIN = dict(
     ma="2.7", ten="Jacobi iteration, with the error after each step",
     bia=("Jacobi", "iteration", "stop at the right time", r"X^{(m)} = T X^{(m-1)} + C"),
-    mo_ta="Solve a 3×3 system without elimination: solve each equation for its own unknown and repeat. Check diagonal dominance, use a pocket calculator with CALC, stop when the a posteriori estimate is below 10⁻³, and avoid breaking that promise when you round the answer.",
+    mo_ta="Solve a 3×3 system without elimination: solve each equation for its own unknown and repeat. Check diagonal dominance, use a pocket calculator with CALC, and stop when the a posteriori estimate is below 10⁻³.",
     luyen="8x₁ + x₂ − x₃ = 8, x₁ − 7x₂ + 2x₃ = −4, 2x₁ + x₂ + 9x₃ = 12. From X⁽⁰⁾ = 0, compute X⁽³⁾ and bound its error.",
     dap_an="q = 3/7. X⁽¹⁾ = (1, 0.571429, 1.333333), X⁽²⁾ = (1.095238, 1.095238, 1.047619), X⁽³⁾ = (0.994048, 1.027211, 0.968254). Largest change 0.101190, so the error is at most 0.75 × 0.101190 ≤ 0.076.",
     the="jacobi method, iterative methods, diagonal dominance, a posteriori error, linear systems")
@@ -65,11 +65,8 @@ class Bai2_7(Bai):
         self.canh("Start from zero. ^The first step is just the right side, divided. ^Then the values begin to settle, ^near 1, 2 and −1. ^After step 5, the error bound is still 0.0022. ^After step 6, it is below 0.001. Stop.",
                   [FadeIn(t[0]), FadeIn(t[1])], FadeIn(t[2]), [FadeIn(t[3]), FadeIn(t[4])], FadeIn(t[5]), FadeIn(t[6]), FadeIn(t[7]), td="Iterate", nghi=0.9)
 
-        self.het_hinh()
-        self.bang_rong(co=54)
-        self.canh("Now write the answer. Be careful. ^The bound is 0.00056. ^If you round to three decimals, you may add another 0.0005. ^Together that is more than 0.001. The promise is broken. ^Keep four decimals. Then the total stays below 0.001.",
-                  None, r"\text{method: } 0.00056", (r"3 \text{ decimals: } 0.00056 + 0.0005 > 0.001", DO), None, (r"4 \text{ decimals: } 0.00056 + 0.00005 < 0.001", LUC), td="Rounding the answer", nghi=0.8)
-        self.canh("^So this is our answer.", (r"X \approx (1.0002,\ 1.9999,\ -0.9997)" if f"{X[6][1]:.4f}" == "1.9999" else r"X \approx (%.4f,\ %.4f,\ %.4f)" % tuple(X[6]), LUC), nghi=0.8)
-        self.nho([r"|a_{ii}| > \text{sum of the others}", r"\text{a posteriori: error} \le \frac{q}{1-q}\,\Delta_m", "#Keep one more decimal than the tolerance."],
-                 "To recap. ^Check the diagonal. ^Stop when the a posteriori estimate is small enough. ^And keep one more decimal than the tolerance asks for.")
+        dap = "(" + r",\ ".join(f"{v:.4f}" for v in X[6]) + ")"
+        self.canh("^So this is our answer.", FadeIn(MathTex(r"X \approx " + dap, font_size=50, color=LUC).move_to([0, -3.5, 0])), nghi=1)
+        self.nho([r"|a_{ii}| > \text{sum of the others}", r"\text{a posteriori: error} \le \frac{q}{1-q}\,\Delta_m", "#Each step uses only the old values."],
+                 "To recap. ^Check the diagonal. ^Stop when the a posteriori estimate is small enough. ^And in every step, use only the old values.")
         self.luyen([he("8x_1 & + x_2 & - x_3 & = 8", "x_1 & - 7x_2 & + 2x_3 & = -4", "2x_1 & + x_2 & + 9x_3 & = 12")], "From zero, do three steps and bound the error.", "Your turn. Start from zero, do three steps, and bound the error.")
