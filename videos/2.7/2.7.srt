@@ -1,0 +1,259 @@
+1
+00:00:00,000 --> 00:00:02,966
+For three unknowns, elimination is fine.
+
+2
+00:00:02,996 --> 00:00:06,037
+For a million, we need something cheaper.
+
+3
+00:00:06,067 --> 00:00:09,933
+Jacobi's idea is simple: guess, improve, and repeat.
+
+4
+00:00:10,400 --> 00:00:12,696
+First check that it will converge.
+
+5
+00:00:12,726 --> 00:00:16,869
+In each row, compare the diagonal with the sum of the others.
+
+6
+00:00:16,899 --> 00:00:20,631
+10 beats 3, 11 beats 2, and 10 beats 3.
+
+7
+00:00:20,661 --> 00:00:24,941
+The matrix is diagonally dominant, so any starting guess works.
+
+8
+00:00:25,400 --> 00:00:28,858
+Now solve each equation for its own unknown.
+
+9
+00:00:28,888 --> 00:00:34,010
+The first for x₁, the second for x₂, the third for x₃.
+
+10
+00:00:34,967 --> 00:00:37,063
+Write this with matrices.
+
+11
+00:00:37,093 --> 00:00:40,381
+The new X is T times the old X, plus C.
+
+12
+00:00:40,411 --> 00:00:42,507
+T holds the coefficients.
+
+13
+00:00:42,537 --> 00:00:44,294
+Its diagonal is zero.
+
+14
+00:00:44,324 --> 00:00:48,462
+And C is the right side, divided by the diagonal.
+
+15
+00:00:49,567 --> 00:00:53,435
+The method converges when a norm of T is below 1.
+
+16
+00:00:53,465 --> 00:00:54,964
+We call that norm q.
+
+17
+00:00:54,994 --> 00:00:56,874
+There are two easy norms.
+
+18
+00:00:56,904 --> 00:00:59,397
+The infinity norm takes the rows.
+
+19
+00:00:59,427 --> 00:01:02,454
+The largest row sum is 0.3.
+
+20
+00:01:02,484 --> 00:01:04,824
+The one norm takes the columns.
+
+21
+00:01:04,854 --> 00:01:08,645
+The largest column sum is 16 over 55.
+
+22
+00:01:08,675 --> 00:01:11,397
+Round q up: 0.291.
+
+23
+00:01:11,427 --> 00:01:16,289
+Both are below 1, so Jacobi converges from any starting point.
+
+24
+00:01:17,500 --> 00:01:19,953
+There are also two error estimates.
+
+25
+00:01:19,983 --> 00:01:23,287
+The a priori estimate uses only the first step.
+
+26
+00:01:23,317 --> 00:01:26,835
+It tells you the number of steps before you start.
+
+27
+00:01:26,865 --> 00:01:30,169
+The a posteriori estimate uses the last change.
+
+28
+00:01:30,199 --> 00:01:32,297
+You check it after every step.
+
+29
+00:01:32,327 --> 00:01:38,611
+Both work with either norm, but use the same norm everywhere: for T, and for the vectors.
+
+30
+00:01:39,933 --> 00:01:42,052
+First, the a priori estimate.
+
+31
+00:01:42,082 --> 00:01:45,756
+In the infinity norm, the first step has size 2.
+
+32
+00:01:45,786 --> 00:01:49,683
+We need m at least 6.61, so 7 steps.
+
+33
+00:01:49,713 --> 00:01:57,091
+In the one norm, the first step has size 0.6 plus 2 plus 1, which is 3.6.
+
+34
+00:01:57,121 --> 00:01:59,833
+Now m is at least 6.92.
+
+35
+00:01:59,863 --> 00:02:01,685
+That is also 7 steps.
+
+36
+00:02:03,100 --> 00:02:05,019
+Now the pocket calculator.
+
+37
+00:02:05,049 --> 00:02:08,993
+Type these commands in one line, separated by colons.
+
+38
+00:02:09,023 --> 00:02:13,866
+X is the new x₁, Y is the new x₂, and C is the new x₃.
+
+39
+00:02:13,896 --> 00:02:16,415
+All three use only the old values.
+
+40
+00:02:16,445 --> 00:02:20,839
+Then A and B get their new values, ready for the next step.
+
+41
+00:02:20,869 --> 00:02:26,537
+The letters, the colons and these equals signs are typed with the ALPHA key.
+
+42
+00:02:27,867 --> 00:02:31,168
+Press CALC, and enter zero for A, B and C.
+
+43
+00:02:31,198 --> 00:02:34,419
+If it asks for X or Y, just press equals.
+
+44
+00:02:34,449 --> 00:02:41,160
+Now press equals, and read the values one by one: 0.6, 2, and −1.
+
+45
+00:02:41,190 --> 00:02:43,698
+Two more presses update A and B.
+
+46
+00:02:43,728 --> 00:02:45,918
+So one step is five presses.
+
+47
+00:02:45,948 --> 00:02:52,025
+Next: 1, 1.963636, −0.92.
+
+48
+00:02:52,055 --> 00:02:52,818
+And so on.
+
+49
+00:02:54,233 --> 00:02:57,727
+Now the a posteriori estimates, one for each norm.
+
+50
+00:02:57,757 --> 00:02:59,629
+ΔX is the last change.
+
+51
+00:02:59,659 --> 00:03:00,757
+Start from zero.
+
+52
+00:03:00,787 --> 00:03:03,998
+The values settle near 1, 2 and −1.
+
+53
+00:03:04,028 --> 00:03:09,424
+After step 6, the infinity norm estimate is below 0.001.
+
+54
+00:03:09,454 --> 00:03:11,115
+In this norm, stop here.
+
+55
+00:03:11,145 --> 00:03:15,696
+The one norm adds up all three errors, so it needs one more step.
+
+56
+00:03:15,726 --> 00:03:18,021
+The a priori estimate said 7.
+
+57
+00:03:18,051 --> 00:03:23,729
+The a posteriori estimate stops at 6, because it looks at what really happened.
+
+58
+00:03:24,633 --> 00:03:28,635
+In the infinity norm, this is our answer after 6 steps.
+
+59
+00:03:30,133 --> 00:03:30,814
+To recap.
+
+60
+00:03:30,844 --> 00:03:34,367
+Find q, the norm of T, by rows or by columns.
+
+61
+00:03:34,397 --> 00:03:39,500
+The a priori estimate gives the number of steps before you start.
+
+62
+00:03:39,530 --> 00:03:43,369
+The a posteriori estimate tells you when to stop.
+
+63
+00:03:43,399 --> 00:03:45,975
+And use the same norm everywhere.
+
+64
+00:03:46,933 --> 00:03:47,553
+Your turn.
+
+65
+00:03:47,583 --> 00:03:50,999
+Start from zero, do three steps, and bound the error.
