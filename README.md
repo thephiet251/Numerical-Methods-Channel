@@ -29,7 +29,7 @@ Source code for the YouTube channel **Numerical Methods, Step by Step**. Each vi
 | 2.6 | Condition number: a 0.05% change, a 100% error | [watch](videos/2.6/2.6.mp4) | [bai2_6.py](chuong2/bai2_6.py) | [bai2_6.md](chuong2/bai2_6.md) |
 | 2.7 | Jacobi iteration, with the error after each step | [watch](videos/2.7/2.7.mp4) | [bai2_7.py](chuong2/bai2_7.py) | [bai2_7.md](chuong2/bai2_7.md) |
 | 2.8 | Jacobi diverges? Swap the equations | soon | [bai2_8.py](chuong2/bai2_8.py) | [bai2_8.md](chuong2/bai2_8.md) |
-| 2.9 | Gauss–Seidel: use the new values right away | soon | [bai2_9.py](chuong2/bai2_9.py) | [bai2_9.md](chuong2/bai2_9.md) |
+| 2.9 | Gauss–Seidel: use the new values right away | [watch](videos/2.9/2.9.mp4) | [bai2_9.py](chuong2/bai2_9.py) | [bai2_9.md](chuong2/bai2_9.md) |
 | 2.10 | Temperature of a plate from its edges | soon | [bai2_10.py](chuong2/bai2_10.py) | [bai2_10.md](chuong2/bai2_10.md) |
 
 ### Chapter 3: Interpolation and curve fitting
