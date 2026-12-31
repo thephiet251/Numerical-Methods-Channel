@@ -1,0 +1,283 @@
+1
+00:00:00,000 --> 00:00:02,761
+The solution of this system is 1, 1.
+
+2
+00:00:02,791 --> 00:00:05,901
+Let's try Jacobi on it, and see what happens.
+
+3
+00:00:06,367 --> 00:00:10,859
+Solve the first equation for x₁, and the second for x₂.
+
+4
+00:00:11,333 --> 00:00:13,288
+From zero: 3 and 4.
+
+5
+00:00:13,318 --> 00:00:15,655
+Then −5 and −5.
+
+6
+00:00:15,685 --> 00:00:17,716
+Then 13 and 19.
+
+7
+00:00:17,746 --> 00:00:19,472
+Then −35.
+
+8
+00:00:19,502 --> 00:00:21,991
+It jumps away, further each time.
+
+9
+00:00:22,021 --> 00:00:23,442
+This is divergence.
+
+10
+00:00:24,767 --> 00:00:25,046
+Why?
+
+11
+00:00:25,076 --> 00:00:26,670
+Look at the matrix T.
+
+12
+00:00:26,700 --> 00:00:29,453
+By rows, its infinity norm is 3.
+
+13
+00:00:29,483 --> 00:00:32,468
+By columns, its one norm is also 3.
+
+14
+00:00:32,498 --> 00:00:35,947
+A norm below 1 would guarantee convergence.
+
+15
+00:00:35,977 --> 00:00:38,035
+Here there is no guarantee.
+
+16
+00:00:38,065 --> 00:00:42,828
+And in fact, two steps multiply the error by 2 and by 3.
+
+17
+00:00:42,858 --> 00:00:44,761
+That is 6 times larger.
+
+18
+00:00:44,791 --> 00:00:45,921
+So it diverges.
+
+19
+00:00:47,133 --> 00:00:49,255
+Now swap the two equations.
+
+20
+00:00:49,285 --> 00:00:51,566
+The solution does not change.
+
+21
+00:00:51,596 --> 00:00:55,870
+But the matrix T does: every number is divided by 6.
+
+22
+00:00:55,900 --> 00:00:58,101
+Now both norms are one half.
+
+23
+00:00:58,131 --> 00:01:02,485
+Below 1, so Jacobi converges from any starting point.
+
+24
+00:01:03,800 --> 00:01:05,423
+Start from zero again.
+
+25
+00:01:05,453 --> 00:01:08,352
+Now the values move toward 1 and 1.
+
+26
+00:01:08,382 --> 00:01:10,456
+Same equations, same method.
+
+27
+00:01:10,486 --> 00:01:12,559
+Only the order is different.
+
+28
+00:01:13,867 --> 00:01:15,084
+Here is the rule.
+
+29
+00:01:15,114 --> 00:01:23,226
+In each row, the diagonal number must be larger than all the other numbers in that row together, without signs.
+
+30
+00:01:23,256 --> 00:01:26,453
+This is called strictly diagonally dominant.
+
+31
+00:01:26,483 --> 00:01:31,074
+Then the infinity norm of T is below 1, and Jacobi converges.
+
+32
+00:01:31,104 --> 00:01:34,081
+If no order works, there is no guarantee.
+
+33
+00:01:34,111 --> 00:01:36,429
+The method may converge, or not.
+
+34
+00:01:37,633 --> 00:01:39,136
+Now three equations.
+
+35
+00:01:39,166 --> 00:01:42,814
+We want an error of at most 0.01.
+
+36
+00:01:42,844 --> 00:01:47,412
+Look for the largest number in each row: 5, 4 and 6.
+
+37
+00:01:47,442 --> 00:01:50,324
+Each one should stand on the diagonal.
+
+38
+00:01:50,354 --> 00:01:52,393
+So swap the first two rows.
+
+39
+00:01:52,423 --> 00:01:56,761
+Check: 4 beats 2, 5 beats 2, and 6 beats 2.
+
+40
+00:01:57,967 --> 00:02:02,891
+Divide each row by its diagonal number, and T looks like this.
+
+41
+00:02:02,921 --> 00:02:08,084
+By rows, the infinity norm is 30 over 60: 0.5.
+
+42
+00:02:08,114 --> 00:02:13,997
+By columns, the one norm is 27 over 60: 0.45.
+
+43
+00:02:14,027 --> 00:02:15,515
+Both are below 1.
+
+44
+00:02:16,733 --> 00:02:18,863
+First, the a priori estimate.
+
+45
+00:02:18,893 --> 00:02:23,407
+In the infinity norm, the first step has size 2.4.
+
+46
+00:02:23,437 --> 00:02:26,237
+So m is at least 8.91.
+
+47
+00:02:26,267 --> 00:02:27,652
+That is 9 steps.
+
+48
+00:02:27,682 --> 00:02:33,611
+In the one norm, the first step has size 5.317, rounded up.
+
+49
+00:02:33,641 --> 00:02:36,441
+Now m is at least 8.61.
+
+50
+00:02:36,471 --> 00:02:38,229
+That is also 9 steps.
+
+51
+00:02:39,633 --> 00:02:44,362
+On the pocket calculator, type one line, as in the last video.
+
+52
+00:02:44,392 --> 00:02:46,665
+X, Y and C are the new values.
+
+53
+00:02:46,695 --> 00:02:49,966
+Then A and B are updated for the next step.
+
+54
+00:02:49,996 --> 00:02:54,878
+Press CALC, enter zero for A, B and C, and keep pressing equals.
+
+55
+00:02:56,200 --> 00:03:00,102
+Now the a posteriori estimates, one for each norm.
+
+56
+00:03:00,132 --> 00:03:03,719
+The values move toward 1, 2 and −1.
+
+57
+00:03:03,749 --> 00:03:09,459
+After step 5, the infinity norm estimate is below 0.01.
+
+58
+00:03:09,489 --> 00:03:11,346
+In this norm, stop here.
+
+59
+00:03:11,376 --> 00:03:13,941
+The one norm needs one more step.
+
+60
+00:03:14,767 --> 00:03:17,339
+This is our answer, after 5 steps.
+
+61
+00:03:18,867 --> 00:03:21,630
+So why does the order matter so much?
+
+62
+00:03:21,660 --> 00:03:25,178
+Jacobi divides each row by its diagonal number.
+
+63
+00:03:25,208 --> 00:03:31,292
+A large diagonal gives small numbers in T, so every step makes the error smaller.
+
+64
+00:03:31,322 --> 00:03:37,482
+A small diagonal gives large numbers in T, and the error can grow with every step.
+
+65
+00:03:38,900 --> 00:03:39,585
+To recap.
+
+66
+00:03:39,615 --> 00:03:45,148
+Order the equations so that the largest numbers stand on the diagonal.
+
+67
+00:03:45,178 --> 00:03:50,790
+If the diagonal wins in every row, the infinity norm of T is below 1.
+
+68
+00:03:50,820 --> 00:03:53,016
+Below 1, Jacobi converges.
+
+69
+00:03:53,046 --> 00:03:55,638
+Otherwise, there is no guarantee.
+
+70
+00:03:56,600 --> 00:03:57,265
+Your turn.
+
+71
+00:03:57,295 --> 00:04:01,157
+Find the right order, and compute three steps from zero.
